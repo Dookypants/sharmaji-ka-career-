@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharmaji Ka Career</title>
+<meta name="claude:search" content="A student-made website of careers beyond doctor and engineer. Visitors filter careers by school stream (PCM, PCB, Commerce, Arts), search, and open a card showing what the job is, how to get in, which subjects matter and how to try it now. Bright saffron signpost design, like a career guide or job explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, cheeky but useful: a student talking to students
+   IDEA a roadside signpost: many arrows, Sharmaji's two greyed out
+   PICTURE large signpost in the saffron band, arrows naming real careers
+   COLOUR saffron #FF7A1A ground band, ink #24150A, magenta #D6246E accent, sun yellow #FFD60A support
+   TYPE Baloo 2 for titles, Inter for text
+   LAYOUT laptop: title left, signpost right in one band, then filter bar and card grid; phone: title, signpost, filter, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170f09);--ink:light-dark(#24150a,#f6ece4);--soft:light-dark(#6b5546,#c9b6a8);--sf:light-dark(#fff4ea,#24180f);--line:light-dark(#f0dccb,#3a2a1d);--saf:#ff7a1a;--mag:light-dark(#d6246e,#ff5c97);--sun:#ffd60a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--saf);color:#24150a}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:28px}
+.logo{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--saf);display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif}
+.hero h1{font-size:clamp(40px,6vw,64px);text-wrap:balance}
+.hero p{font-size:18px;max-width:34ch;margin:16px 0 24px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#24150a;color:#fff;font-weight:600;text-decoration:none}
+.cta+.cta{background:transparent;color:#24150a;border:2px solid #24150a;margin-left:8px}
+.post{width:100%;height:auto;display:block}
+.post .sway{transform-origin:300px 380px;animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-1.2deg)}}
+.stat{margin-top:22px;font-size:14px;max-width:40ch}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.cta+.cta{margin:10px 0 0}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <div class="brand"><span class="logo">SKC</span>Sharmaji Ka Career</div>
+   <h1>Sharmaji's kid became a doctor. You have other options.</h1>
+   <p>Real people explain careers most students never hear about: what the job is, how to get in, and how to try it this week.</p>
+   <a class="cta" href="#careers">Explore careers</a><a class="cta" href="https://www.instagram.com/sharmaji_ka_career/">Watch on Instagram</a>
+   <p class="stat">In one survey of 10,000 Indian students, 93% knew of only seven career paths out of more than 250 (Mindler).</p>
+  </div>
+  <svg class="post" viewBox="0 0 600 460" role="img" aria-label="A signpost with greyed-out arrows for doctor and engineer and bright arrows for other careers">
+   <ellipse cx="300" cy="440" rx="170" ry="14" fill="#24150a" opacity=".18"/>
+   <g class="sway">
+    <rect x="286" y="40" width="28" height="400" rx="6" fill="#fff4ea"/>
+    <rect x="300" y="40" width="14" height="400" rx="4" fill="#e8d6c6"/>
+    <circle cx="300" cy="40" r="20" fill="#24150a"/>
+   </g>
+   <g id="signs"></g>
+  </svg>
+ </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 220px;min-height:44px;font-size:16px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--sf);color:var(--ink)}
+@media(min-width:900px){.bar{position:sticky}}
+</style>
+<nav class="bar" aria-label="Filter careers">
+ <div class="wrap">
+  <div class="chips" id="chips"></div>
+  <input class="search" id="q" type="search" placeholder="Search: design, animals, law…" aria-label="Search careers">
+ </div>
+</nav>
+
+<style>
+#careers h2{font-size:clamp(32px,4vw,44px)}
+.sub{color:var(--soft);margin:6px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:10px;text-align:left;padding:22px;border-radius:18px;border:2px solid var(--line);background:var(--sf);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--saf)}
+.card h3{font-size:26px}
+.card p{margin:0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sun);color:#24150a}
+.badge.live{background:var(--mag);color:#fff}
+.empty{padding:40px 0;color:var(--soft)}
+</style>
+<main class="band" id="careers">
+ <div class="wrap">
+  <h2>Careers Sharmaji never mentioned</h2>
+  <p class="sub" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No careers match that yet. Try another stream or word, or ask us to cover it.</p>
+ </div>
+</main>
+
+<style>
+.ask{background:var(--ink);color:var(--bg)}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.ask h2{font-size:clamp(32px,4vw,44px)}
+.ask p{margin:10px 0 0;max-width:52ch;opacity:.85}
+.ask .cta{background:var(--saf);color:#24150a}
+@media(max-width:760px){.ask .wrap{grid-template-columns:1fr}}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="band ask">
+ <div class="wrap">
+  <div>
+   <h2>Got a question for a professional?</h2>
+   <p>Send it on Instagram. We ask the best student questions in our next interviews, and we never share who asked.</p>
+  </div>
+  <div><a class="cta" href="https://www.instagram.com/sharmaji_ka_career/">Ask on Instagram</a></div>
+ </div>
+</section>
+<footer><div class="wrap"><span>Sharmaji Ka Career. A student project from Noida.</span><span>Facts are checked with the professional or an official site. Spot a mistake? Tell us on Instagram.</span></div></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgba(20,10,4,.55);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:5vh 16px;opacity:0;transition:opacity .28s ease}
+.ov[hidden]{display:none}
+.ov.open{opacity:1}
+.panel{width:min(760px,100%);background:var(--bg);border-radius:22px;padding:clamp(22px,4vw,40px);border-top:10px solid var(--saf);transform:translateY(28px) scale(.98);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+.ov.open .panel{transform:none}
+.panel h2{font-size:clamp(34px,5vw,48px);margin:8px 0}
+.lead{font-size:18px;margin:0 0 20px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;border-radius:16px;background:var(--sf);border:2px solid var(--line)}
+.tab{min-height:48px;border:0;border-radius:11px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.tab:hover{background:color-mix(in srgb,var(--saf) 18%,transparent)}
+.tab[aria-selected=true]{background:var(--saf);color:#24150a}
+.pane{margin-top:16px;border:2px solid var(--line);border-radius:18px;overflow:hidden;animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+.pane[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pane h3{font-size:24px;padding:16px 20px;background:var(--sf);border-bottom:2px solid var(--line)}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row dt{font-weight:600;color:var(--soft);font-size:15px}
+.row dd{margin:0}
+.pane.try{border-color:var(--sun)}
+.pane.try h3{background:var(--sun);color:#24150a;border-color:var(--sun)}
+.pending{color:var(--soft);font-style:italic}
+.close{float:right;min-width:44px;min-height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;transition:transform .2s}
+.close:hover{transform:rotate(90deg)}
+.watch{margin-top:20px}
+.card{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.card:hover{box-shadow:0 10px 24px -14px rgba(36,21,10,.45)}
+@media(max-width:600px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:1fr;gap:4px}}
+</style>
+<div class="ov" id="ov" hidden>
+ <article class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="dt"></article>
+</div>
+
+<script>
+{
+const IG="https://www.instagram.com/sharmaji_ka_career/";
+const PENDING="Coming with our interview";
+// Edit careers here. Set status to "live" once the interview reel is posted.
+// Leave a field as "" until it is checked with the professional or an official source.
+const careers=[
+ {id:"ux-designer",name:"UX designer",streams:["PCM","PCB","Commerce","Arts"],status:"soon",
+  line:"Decides how an app or website feels to use, from where a button sits to why checkout takes three steps.",
+  day:"Talks to users, sketches screens, builds clickable mock-ups in tools like Figma, and tests them with real people.",
+  route:"Many study design after school through entrance exams such as UCEED or NID DAT. Others switch in from another degree.",
+  subjects:"Any stream can enter. Curiosity about people matters more than marks in one subject.",
+  cost:"",pay:"",
+  tryit:"Pick an app you find annoying. Sketch on paper how you would fix one screen, then show it to two friends and watch them use it.",
+  tags:"design apps people tech"},
+ {id:"forensic-scientist",name:"Forensic scientist",streams:["PCB","PCM"],status:"soon",
+  line:"Uses science to examine evidence such as DNA, fingerprints and chemicals so courts can decide cases.",
+  day:"Lab work on samples, careful records, written reports, and sometimes explaining findings in court.",
+  route:"Usually a science degree, often a B.Sc or M.Sc in forensic science, after a science stream in Class 12.",
+  subjects:"Chemistry and biology matter most.",
+  cost:"",pay:"",
+  tryit:"Read how fingerprint matching works, then try lifting your own prints from a glass with cocoa powder and tape.",
+  tags:"crime law lab science biology chemistry"},
+ {id:"patent-attorney",name:"Patent attorney",streams:["PCM","PCB"],status:"soon",
+  line:"Protects inventions by writing patents and arguing who owns an idea. Half scientist, half lawyer.",
+  day:"Reads inventions, writes very precise patent documents and handles disputes over who owns an idea.",
+  route:"In India this usually starts with a science or engineering degree and the Patent Agent Examination, with a law degree on top for attorney work.",
+  subjects:"Physics, chemistry or biology, plus strong English writing.",
+  cost:"",pay:"",
+  tryit:"Search Google Patents for an everyday object you own and read the first claim. Can you explain it in one line?",
+  tags:"law science invention writing"},
+ {id:"game-designer",name:"Game designer",streams:["PCM","PCB","Commerce","Arts"],status:"soon",
+  line:"Invents the rules, levels and challenges that make a game fun to play.",
+  day:"Writes game ideas, builds rough versions, plays them over and over, and tweaks what is boring or unfair.",
+  route:"Some study game design or computer science. Many get in by showing small games they built themselves.",
+  subjects:"Any stream. Maths helps with balancing scores and difficulty.",
+  cost:"",pay:"",
+  tryit:"Make a one-page board game with your own rules and play it with friends. Change one rule after every round.",
+  tags:"games design tech fun"},
+ {id:"actuary",name:"Actuary",streams:["PCM","Commerce"],status:"soon",
+  line:"Uses maths and statistics to price risk, so insurance and pension companies can keep their promises.",
+  day:"Builds models in spreadsheets and code to estimate things like how many claims a company will face next year.",
+  route:"In India, through the Institute of Actuaries of India, which runs an entrance test called ACET followed by a series of exams.",
+  subjects:"Maths is essential. Statistics and economics help.",
+  cost:"",pay:"",
+  tryit:"Work out the chance of rolling at least one six in four dice throws, then test it by rolling 50 times.",
+  tags:"maths money insurance statistics"},
+ {id:"wildlife-biologist",name:"Wildlife biologist",streams:["PCB"],status:"soon",
+  line:"Studies animals in the wild to protect them, from tigers to frogs nobody has named yet.",
+  day:"Fieldwork with camera traps and surveys, then months of data analysis and writing reports.",
+  route:"Usually a biology or zoology degree, then a master's in wildlife science.",
+  subjects:"Biology, plus maths for analysing data.",
+  cost:"",pay:"",
+  tryit:"Photograph every bird in your society for a week and log them on a free citizen-science app.",
+  tags:"animals nature biology outdoors"}
+];
+const streams=["All","PCM","PCB","Commerce","Arts"];
+let pick="All",query="";
+try{pick=localStorage.getItem("skc-stream")||"All"}catch(e){}
+if(!streams.includes(pick))pick="All";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// signpost arrows
+const signs=[["Doctor",true,"r"],["Engineer",true,"l"],["UX designer",false,"r"],["Actuary",false,"l"],["Forensic scientist",false,"r"],["???",false,"l"]];
+const cols=["#fff","#ffd60a","#d6246e","#24150a"];
+$("signs").innerHTML=signs.map(([t,old,dir],i)=>{
+ const y=70+i*58,w=Math.min(270,Math.max(150,t.length*13+40)),h=44;
+ const x=dir==="r"?300:300-w;
+ const pts=dir==="r"?`${x},${y} ${x+w-22},${y} ${x+w},${y+h/2} ${x+w-22},${y+h} ${x},${y+h}`:`${x+22},${y} ${x+w},${y} ${x+w},${y+h} ${x+22},${y+h} ${x},${y+h/2}`;
+ const c=old?"#e9c9ad":cols[i%4],tc=old?"#8a6a52":(c==="#fff"||c==="#ffd60a"?"#24150a":"#fff");
+ const strike=old?`<line x1="${x+18}" y1="${y+h/2}" x2="${x+w-18}" y2="${y+h/2}" stroke="#8a6a52" stroke-width="3"/>`:"";
+ return `<polygon points="${pts}" fill="${c}"/><text x="${x+w/2}" y="${y+29}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="${tc}">${esc(t)}</text>${strike}`;
+}).join("");
+
+function renderChips(){
+ $("chips").innerHTML=streams.map(s=>`<button class="chip" data-s="${s}" aria-pressed="${s===pick}">${s==="All"?"All streams":s}</button>`).join("");
+}
+function list(){
+ const q=query.trim().toLowerCase();
+ return careers.filter(c=>(pick==="All"||c.streams.includes(pick))&&(!q||(c.name+" "+c.line+" "+c.tags).toLowerCase().includes(q)));
+}
+function renderGrid(){
+ const l=list();
+ $("grid").innerHTML=l.map(c=>`<button class="card" data-id="${c.id}">
+  <span class="badge ${c.status==="live"?"live":""}">${c.status==="live"?"Interview out":"Interview coming"}</span>
+  <h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>
+  <span class="tags">${c.streams.map(s=>`<span class="tag">${s}</span>`).join("")}</span></button>`).join("");
+ $("empty").hidden=l.length>0;
+ $("count").textContent=`${l.length} career${l.length===1?"":"s"}${pick==="All"?"":" open to "+pick+" students"}. More every week.`;
+}
+function val(v){return v?esc(v):`<span class="pending">${PENDING}</span>`}
+function rows(list){return `<dl>${list.map(([k,v])=>`<div class="row"><dt>${k}</dt><dd>${val(v)}</dd></div>`).join("")}</dl>`}
+const TABS=[["job","The job"],["in","How to get in"],["money","Money"],["try","Try it"]];
+let last=null;
+function openCard(id){
+ const c=careers.find(x=>x.id===id);if(!c){closeCard();return}
+ if($("ov").hidden)last=document.activeElement;
+ const panes={
+  job:`<h3>What the job is</h3>`+rows([["A normal day",c.day],["Open to",c.streams.join(", ")]]),
+  in:`<h3>How to get in</h3>`+rows([["The usual route",c.route],["Subjects that matter",c.subjects]]),
+  money:`<h3>Money</h3>`+rows([["Rough cost of study",c.cost],["Starting pay",c.pay]]),
+  try:`<h3>Try it this week</h3>`+rows([["Your mini task",c.tryit]])
+ };
+ $("panel").innerHTML=`<button class="close" id="x" aria-label="Close">×</button>
+  <span class="badge ${c.status==="live"?"live":""}">${c.status==="live"?"Interview out":"Interview coming"}</span>
+  <h2 id="dt">${esc(c.name)}</h2><p class="lead">${esc(c.line)}</p>
+  <div class="tabs" role="tablist" aria-label="Sections">${TABS.map(([k,t],i)=>`<button class="tab" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${t}</button>`).join("")}</div>
+  ${TABS.map(([k],i)=>`<section class="pane ${k==="try"?"try":""}" role="tabpanel" id="p-${k}" aria-labelledby="t-${k}" ${i?"hidden":""}>${panes[k]}</section>`).join("")}
+  <p class="watch"><a class="cta" href="${IG}">${c.status==="live"?"Watch the interview":"Follow for the interview"}</a></p>`;
+ const ov=$("ov");ov.hidden=false;requestAnimationFrame(()=>ov.classList.add("open"));$("x").focus();
+}
+function showTab(k){
+ TABS.forEach(([t])=>{const on=t===k;$("t-"+t).setAttribute("aria-selected",on);$("t-"+t).tabIndex=on?0:-1;$("p-"+t).hidden=!on});
+ $("t-"+k).focus();
+}
+function closeCard(){
+ const ov=$("ov");ov.classList.remove("open");
+ const done=()=>{ov.hidden=true};
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)done();else setTimeout(done,280);
+ if(location.hash&&location.hash!=="#careers")history.replaceState(null,"",location.pathname+location.search);
+ if(last)last.focus();
+}
+function route(){const h=location.hash.slice(1);if(careers.some(c=>c.id===h))openCard(h);else if(!$("ov").hidden)closeCard()}
+
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;pick=b.dataset.s;try{localStorage.setItem("skc-stream",pick)}catch(err){}renderChips();renderGrid()});
+$("q").addEventListener("input",e=>{query=e.target.value;renderGrid()});
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".card");if(b)location.hash=b.dataset.id});
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov"||e.target.id==="x"){closeCard();return}const t=e.target.closest(".tab");if(t)showTab(t.id.slice(2))});
+$("ov").addEventListener("keydown",e=>{const t=e.target.closest(".tab");if(!t||!["ArrowRight","ArrowLeft"].includes(e.key))return;const i=TABS.findIndex(([k])=>"t-"+k===t.id);showTab(TABS[(i+(e.key==="ArrowRight"?1:3))%4][0])});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)closeCard()});
+window.addEventListener("hashchange",route);
+renderChips();renderGrid();route();
+}
+</script>
+</body>
