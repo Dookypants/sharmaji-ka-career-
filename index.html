@@ -3,296 +3,1542 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sharmaji Ka Career</title>
-<meta name="claude:search" content="A student-made website of careers beyond doctor and engineer. Visitors filter careers by school stream (PCM, PCB, Commerce, Arts), search, and open a card showing what the job is, how to get in, which subjects matter and how to try it now. Bright saffron signpost design, like a career guide or job explorer.">
+<title>Sharmaji Ka Career: careers beyond doctor and engineer</title>
+<meta name="description" content="A student-made guide to 41 careers most Indian students never hear about. Pick your stream and see what each job is, how to get in, what it costs and how to try it this week.">
+<meta name="claude:search" content="A student-made website of careers beyond doctor and engineer. Visitors pick their school stream (PCM, PCB, Commerce, Arts), filter by interest, search, sort and save 41 careers, and open each one to see what the job is, how to get in, cost, pay, a reality check and a task to try. Bright saffron design with a spinning 3D signpost, like a career guide or job explorer.">
+<meta name="theme-color" content="#ff7a1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sharmaji Ka Career">
+<meta property="og:title" content="Sharmaji's kid became a doctor. You have other options.">
+<meta property="og:description" content="41 careers most students never hear about: which stream you need, how to get in, what it costs and how to try it this week.">
+<meta property="og:url" content="https://dookypants.github.io/sharmaji-ka-career-/">
+<meta property="og:image" content="https://dookypants.github.io/sharmaji-ka-career-/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff7a1a'/%3E%3Cpath d='M12 22h30l12 10-12 10H12z' fill='%2324150a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, cheeky but useful: a student talking to students
-   IDEA a roadside signpost: many arrows, Sharmaji's two greyed out
-   PICTURE large signpost in the saffron band, arrows naming real careers
-   COLOUR saffron #FF7A1A ground band, ink #24150A, magenta #D6246E accent, sun yellow #FFD60A support
-   TYPE Baloo 2 for titles, Inter for text
-   LAYOUT laptop: title left, signpost right in one band, then filter bar and card grid; phone: title, signpost, filter, cards */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170f09);--ink:light-dark(#24150a,#f6ece4);--soft:light-dark(#6b5546,#c9b6a8);--sf:light-dark(#fff4ea,#24180f);--line:light-dark(#f0dccb,#3a2a1d);--saf:#ff7a1a;--mag:light-dark(#d6246e,#ff5c97);--sun:#ffd60a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--eo:cubic-bezier(.23,1,.32,1);--es:cubic-bezier(.32,.72,0,1);color-scheme:light;--bg:#fff;--ink:#24150a;--soft:#6b5546;--sf:#fff4ea;--line:#ead5c2;--card:#fff;--edge:#24150a;--shade:#24150a;--saf:#ff7a1a;--mag:#d6246e;--sun:#ffd60a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#170f09;--ink:#f6ece4;--soft:#c9b6a8;--sf:#24180f;--line:#3a2a1d;--card:#20150d;--edge:#6a5240;--shade:#000;--mag:#ff5c97}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#170f09;--ink:#f6ece4;--soft:#c9b6a8;--sf:#24180f;--line:#3a2a1d;--card:#20150d;--edge:#6a5240;--shade:#000;--mag:#ff5c97}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0}
+p{margin:0}
 a{color:inherit}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-button,input{font:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
 :focus-visible{outline:3px solid var(--mag);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:20}
+.skip:focus{top:8px}
+
+/* hero */
+.hero{position:relative;background:var(--saf);color:#24150a;overflow:hidden;padding-top:18px}
+.hero>.wrap{position:relative;z-index:1}
+.glow{position:absolute;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,214,10,.6),rgba(255,214,10,0) 66%);transform:translate3d(var(--hx,70vw),var(--hy,320px),0);will-change:transform}
+.glow.tap{animation:flash .45s var(--eo)}
+@keyframes flash{from{scale:1.3;opacity:1}to{scale:1;opacity:1}}
+.hero h1 .w{display:inline-block;white-space:nowrap}
+.hero h1 .l{display:inline-block;animation:up .5s var(--eo) both;animation-delay:calc(var(--i)*16ms)}
+@keyframes up{from{opacity:0;transform:translateY(.4em) rotate(8deg)}}
+.road{display:none;position:fixed;inset:0 0 auto 0;height:5px;transform-origin:left;background:repeating-linear-gradient(90deg,#24150a 0 26px,#ffd60a 26px 40px);z-index:6;pointer-events:none}
+.pills:not(:has(:not([hidden]))){display:none}.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}.seen{min-height:1.5em;font-size:14px;font-weight:600;margin-top:2px}
+.tiltb{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #24150a;background:transparent;color:#24150a;font-weight:600;white-space:nowrap}
+.tiltb[aria-pressed=true]{background:#24150a;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(20px,4vw,44px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.logo{width:44px;height:44px;border-radius:50%;background:#fff;color:#ff7a1a;display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif}
+.insta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid #24150a;border-radius:999px;font-weight:600;text-decoration:none;background:#fff4ea;color:#24150a;box-shadow:3px 3px 0 #24150a;transition:transform .12s,box-shadow .12s}.insta{white-space:nowrap;flex:none}.brand{white-space:nowrap}@media(max-width:440px){.insta .wide{display:none}}.insta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #24150a}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:"t s" "f s";column-gap:24px;align-items:center}.txt{grid-area:t;align-self:end}.scol{grid-area:s;text-align:center}.stat{grid-area:f;align-self:start}
+.hero h1{font-size:clamp(38px,6vw,66px);text-wrap:balance}
+.lede{font-size:19px;max-width:38ch;margin:16px 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid #24150a;background:#24150a;color:#fff;font-weight:600;text-decoration:none;transition:transform .12s}
+.btn.ghost{background:transparent;color:#24150a}
+.btn:active{transform:scale(.97)}
+.hero .btn:focus-visible,.hero a:focus-visible{outline-color:#24150a}
+.stat{margin-top:22px;font-size:15px;max-width:44ch}
+
+/* 3D signpost */
+.stage{--w:158px;position:relative;height:410px;perspective:900px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.stage.drag{cursor:grabbing}
+.ground{position:absolute;left:50%;bottom:6px;width:230px;height:24px;margin-left:-115px;border-radius:50%;background:#24150a;opacity:.2}
+.tilt{position:absolute;left:50%;top:0;bottom:18px;width:0;transform-style:preserve-3d;transform:rotateX(calc(-7deg + var(--rx,0)*1deg))}
+.pole{position:absolute;left:-8px;top:10px;bottom:0;width:16px;border-radius:8px;background:linear-gradient(90deg,#c9ae97,#fff4ea 30%,#fff4ea 45%,#d8c0aa 75%,#a88a72)}
+.pole::before{content:"";position:absolute;left:-8px;top:-14px;width:32px;height:32px;border-radius:50%;background:#24150a}
+.signs{position:absolute;left:0;top:0;width:0;height:100%;transform-style:preserve-3d;transform:rotateY(calc(var(--a,0)*1deg))}
+.sign{position:absolute;display:block;left:0;top:calc(52px + var(--i)*47px);width:0;height:0;transform-style:preserve-3d;transform:rotateY(18deg);transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms);text-decoration:none}
+.stage.ready .sign{transform:rotateY(var(--t))}
+.face{position:absolute;left:8px;top:-20px;min-width:var(--w);width:max-content;height:40px;display:flex;align-items:center;padding:0 26px 0 12px;font:800 18px/1 "Baloo 2",sans-serif;white-space:nowrap;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%);background:var(--b);color:var(--f)}
+.face.bk{transform:rotateY(180deg);padding:0 12px 0 26px;clip-path:polygon(20px 0,100% 0,100% 100%,20px 100%,0 50%)}
+.face::after{content:"";position:absolute;inset:0;background:#24150a;opacity:var(--sh,0);pointer-events:none}
+.face.sm{font-size:15px}
+.sign.pop .face{animation:pop .5s var(--eo) both;animation-delay:calc(var(--k,0)*70ms)}
+@keyframes pop{from{scale:.3;opacity:0}60%{opacity:1}}
+.sign.old .face{text-decoration:line-through;text-decoration-thickness:3px}
+a.sign:focus-visible{outline:none}
+a.sign:focus-visible .face{background:#fff;color:#24150a;text-decoration:underline}
+.hint{margin-top:6px;font-size:15px;font-weight:500}
+
+/* explorer */
+.explore h2{font-size:clamp(28px,4vw,40px)}
+.explore>.wrap>p{color:var(--soft);margin-top:6px;max-width:60ch}
+.seg{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px max(5vw,16px);border-bottom:1px solid var(--line)}
+.seg .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.seg .wrap::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;min-height:46px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:600;transition:background .15s,color .15s,border-color .15s}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-top:20px}
+.tools input,.tools select,.tools button{min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--sf);padding:0 14px;font-size:16px}
+.tools button{display:inline-flex;align-items:center;gap:8px;font-weight:600;background:var(--bg)}
+.tools button[aria-pressed=true]{background:var(--sun);color:#24150a;border-color:#24150a}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:12px calc(-1*max(5vw,16px)) 0;padding:2px max(5vw,16px) 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:500;transition:background .15s,color .15s,border-color .15s}
+.cats button[aria-pressed=true]{background:var(--mag);border-color:var(--mag);color:#fff}
+:root[data-theme=dark] .cats button[aria-pressed=true]{color:#24150a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cats button[aria-pressed=true]{color:#24150a}}
+.sum{margin:18px 0 0;font-weight:500;max-width:70ch}
+.grp{margin-top:28px}
+.grp h3{font-size:22px;margin-bottom:14px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{position:relative;border:2px solid var(--edge);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--shade);transform:perspective(800px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg));transition:transform .14s ease-out,box-shadow .14s ease-out}
+.card{overflow:hidden}
+.card::after{content:"";position:absolute;inset:-40%;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 42%,rgba(255,214,10,.4) 50%,transparent 58%);transform:translateX(calc(var(--gx,0)*1%));transition:opacity .2s}
+.card.tilt-on{box-shadow:8px 10px 0 var(--shade)}
+.card.tilt-on::after{opacity:1}
+.hit:focus-visible{outline-offset:-5px}
+@keyframes arrive{from{opacity:.2;translate:0 36px;rotate:x 16deg}to{opacity:1;translate:0 0;rotate:x 0deg}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+.card{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+.road{display:block;animation:grow linear both;animation-timeline:scroll(root block)}
+}}
+.card:has(.hit:active){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shade)}
+.hit{display:flex;flex-direction:column;height:100%;padding:16px 16px 14px;text-decoration:none;border-radius:12px}
+.tag{display:inline-block;align-self:flex-start;font-size:14px;font-weight:600;line-height:1;padding:7px 10px;border-radius:6px;background:var(--sun);color:#24150a;margin-right:44px}
+.tag.need{background:var(--ink);color:var(--bg)}
+.card h3{font-size:25px;margin:12px 0 6px}
+.card p{color:var(--soft);font-size:16px;flex:1}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:2px dashed var(--line);font-size:14px}
+.facts span{display:block;color:var(--soft)}
+.facts b{font-weight:600;font-size:16px}
+.rs i{font-style:normal;color:var(--line)}
+.rs i.on{color:var(--ink)}
+.star{position:absolute;right:4px;top:4px;width:48px;height:48px;border:0;background:none;border-radius:50%;display:grid;place-items:center;z-index:1}
+.star svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;transition:transform .2s}
+.star[aria-pressed=true] svg{fill:var(--sun);transform:scale(1.15) rotate(72deg)}
+.empty{margin-top:28px;padding:28px;border:2px dashed var(--line);border-radius:14px;text-align:center}
+.empty button{margin-top:12px;min-height:46px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+
+/* detail */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(720px,100vw);max-width:100vw;max-height:100dvh;margin:auto;overflow:visible}
+dialog::backdrop{background:rgb(36 21 10/.6);opacity:0;transition:opacity .2s}
+dialog.in::backdrop{opacity:1}
+.sheet{display:flex;flex-direction:column;max-height:min(88dvh,760px);background:var(--bg);border:2px solid var(--edge);border-radius:18px;box-shadow:8px 8px 0 var(--shade);overflow:hidden;opacity:0;transform:perspective(1100px) rotateX(-16deg) translateY(36px) scale(.96);transform-origin:50% 100%;transition:transform .3s var(--es),opacity .18s}
+dialog.in .sheet{opacity:1;transform:none}
+.dh{background:var(--saf);color:#24150a;padding:16px 16px 18px}
+.dh-row{display:flex;align-items:center;gap:6px}
+.dh .tag{margin:0;background:#24150a;color:#fff}
+.dh .tag.any{background:var(--sun);color:#24150a}
+.sp{flex:1}.dh p.trust{font-size:14px;font-weight:600;margin-top:10px}
+.ib{width:46px;height:46px;border-radius:50%;border:0;background:rgb(255 255 255/.4);display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px;fill:none;stroke:#24150a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ib[aria-pressed=true] svg{fill:var(--sun)}
+.dh :focus-visible{outline-color:#24150a}
+.dh h2{font-size:clamp(30px,6vw,42px);margin-top:12px}
+.dh p{margin-top:6px;font-size:17px;max-width:52ch}
+.tabs{display:flex;gap:4px;padding:8px 10px 0;border-bottom:2px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;min-height:46px;padding:0 12px;border:0;background:none;font-weight:600;color:var(--soft);border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mag)}
+.tp{padding:18px 18px 8px;overflow-y:auto;flex:1;overscroll-behavior:contain}
+.tp>*{animation:tabin .2s ease-out both}
+@keyframes tabin{from{opacity:0;transform:translateX(10px)}}
+.tp h3{font-size:19px;margin:18px 0 4px}
+.tp h3:first-child{margin-top:0}
+.tp p{max-width:62ch}
+.box{background:var(--sf);border-left:5px solid var(--saf);border-radius:8px;padding:12px 14px;margin-bottom:6px}
+.meter{display:flex;gap:4px;margin:8px 0 6px;max-width:260px}
+.meter i{flex:1;height:12px;border-radius:3px;background:var(--line)}
+.meter i.on{background:var(--mag)}
+.note{color:var(--soft);font-size:15px;margin-top:16px}
+.src{margin:6px 0 0;padding-left:20px}.src li{margin-bottom:4px}.src small{display:block;color:var(--soft);font-size:14px;margin-top:-8px}.pl{margin:6px 0 0;padding-left:20px}.pl li{margin:3px 0}.sim{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.sim a{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border:2px solid var(--edge);border-radius:10px;background:var(--card);box-shadow:3px 3px 0 var(--shade);font-weight:600;text-decoration:none}
+.src a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.df{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:2px solid var(--line);flex:none}
+.df a,.df button{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--line);background:var(--bg)}
+.df a.nx{border-color:var(--ink);background:var(--ink);color:var(--bg);max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:42px}
+@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:6px 8px 0;overflow:visible}.tabs button{padding:0 4px;min-height:44px;border-bottom-width:3px}.tabs button[aria-selected=true]{background:var(--sf);border-radius:8px 8px 0 0}dialog{margin:auto 0 0;width:100vw}.sheet{border-radius:18px 18px 0 0;border-width:2px 0 0;box-shadow:none;max-height:92dvh}}
+
+dialog.novt .sheet{transition:none}dialog.novt::backdrop{transition:none}
+html.opening::view-transition-group(*){animation-duration:.32s;animation-timing-function:var(--es)}
+.res{text-align:center;padding:10px 0 4px}
+.plank{display:inline-flex;align-items:center;min-height:66px;max-width:100%;padding:10px 48px 10px 22px;background:#d6246e;color:#fff;font:800 clamp(22px,6.4vw,34px)/1.1 "Baloo 2",sans-serif;clip-path:polygon(0 0,calc(100% - 30px) 0,100% 50%,calc(100% - 30px) 100%,0 100%);animation:land .95s cubic-bezier(.77,0,.175,1) both}
+@keyframes land{from{transform:perspective(700px) rotateY(1080deg)}to{transform:perspective(700px) rotateY(0deg)}}
+.stamp{display:table;margin:16px auto 0;padding:5px 12px;border:3px solid var(--mag);color:var(--mag);border-radius:8px;font-weight:600;rotate:-4deg;animation:thump .22s var(--eo) .95s both}
+@keyframes thump{from{transform:scale(1.6);opacity:0}}
+.res .why{margin-top:14px}
+.also{margin-top:20px;text-align:left}
+.df button.nx{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.steps{margin:10px 0 0;padding-left:22px;color:var(--soft);max-width:60ch}
+.steps li{margin:2px 0}
+.qlink{margin-top:14px;min-height:48px;padding:8px 16px;border-radius:10px;border:2px solid var(--edge);background:var(--sun);color:#24150a;font-weight:600;box-shadow:3px 3px 0 var(--shade);text-align:left}
+.legend{margin-top:10px;font-size:15px;color:var(--soft)}
+#qz .dh h2{font-size:clamp(26px,5.4vw,36px)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.opts button{min-height:54px;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:500;transition:background .12s,border-color .12s,box-shadow .12s}
+.opts button[aria-pressed=true]{border-color:var(--edge);background:var(--sun);color:#24150a;box-shadow:3px 3px 0 var(--shade);font-weight:600}
+#qb textarea{display:block;width:100%;min-height:120px;border-radius:12px;border:2px solid var(--line);background:var(--sf);padding:12px;font:inherit;font-size:17px;color:inherit;resize:vertical}
+.why{flex:none!important;color:var(--mag)!important;font-weight:600;font-size:15px!important;margin-top:8px}
+.match{background:var(--sf);border:2px dashed var(--edge);border-radius:18px;padding:18px}
+.match h3{margin-bottom:4px}
+.match>p{color:var(--soft);margin-bottom:14px}
+.mact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mact button{min-height:46px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:600}
+.care{background:var(--bg);border-left:5px solid var(--mag);border-radius:8px;padding:12px 14px;margin-bottom:14px}
+.ivl{flex:none!important;display:flex;align-items:center;gap:6px;color:var(--mag)!important;font-weight:600;font-size:15px!important;margin-top:10px}.ivl svg{width:16px;height:16px;fill:currentColor;flex:none}
+.ep{background:#24150a;color:#fff4ea;overflow:hidden}
+.ep-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.eptag{display:inline-block;background:#ffd60a;color:#24150a;font-weight:600;font-size:15px;line-height:1;padding:8px 12px;border-radius:6px}
+.ep h2{font-size:clamp(30px,4.6vw,48px);margin:14px 0 12px;text-wrap:balance}
+.ep p{color:#e8d6c6;max-width:50ch}
+.ep-btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
+.btn.sun{background:#ffd60a;border-color:#ffd60a;color:#24150a}
+.btn.line{background:transparent;border-color:#fff4ea;color:#fff4ea}
+.ep a:focus-visible{outline-color:#ffd60a}
+.ep-next{font-size:15px}
+.phone-wrap{perspective:1000px;display:grid;place-items:center;padding:10px 0}
+.phone{position:relative;width:min(240px,62vw);aspect-ratio:9/18.5;transform-style:preserve-3d;transform:rotateY(calc(-20deg + var(--py,0)*1deg)) rotateX(calc(8deg + var(--px,0)*1deg)) rotateZ(-3deg);transition:transform .3s var(--eo)}
+.ph-back{position:absolute;inset:0;border-radius:34px;background:#5a4030;transform:translateZ(-14px)}
+.ph-back::before{content:"";position:absolute;inset:0;border-radius:34px;background:#3a2a1d;transform:translateZ(7px)}
+.ph-screen{position:absolute;inset:0;border-radius:34px;border:8px solid #120a05;background:linear-gradient(170deg,#ff9a3c,#ff7a1a 45%,#d6246e);overflow:hidden;padding:18px 14px;display:flex;flex-direction:column;color:#24150a;box-shadow:0 30px 50px -20px #000}
+.ph-bar{height:4px;border-radius:2px;background:rgb(36 21 10/.25);overflow:hidden}.ph-bar i{display:block;height:100%;width:38%;background:#24150a}
+.ph-head{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600}
+.ph-head svg{width:32px;height:32px;flex:none}
+.ph-big{margin-top:auto;font:800 30px/1 "Baloo 2",sans-serif;color:#fff}
+.ph-q{margin-top:10px;background:#fff4ea;border-radius:10px;padding:10px;font-weight:600;font-size:14px;line-height:1.3}
+.ph-play{position:absolute;left:50%;top:44%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgb(255 244 234/.9);display:grid;place-items:center}
+.ph-play svg{width:28px;height:28px;fill:#24150a;margin-left:4px}
+.ph-cap{margin-top:10px;font-size:13px;font-weight:600;color:#fff}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+.phone-wrap{animation:swing linear both;animation-timeline:view();animation-range:entry 10% cover 50%}
+}}
+@keyframes swing{from{transform:rotateY(50deg) translateY(60px);opacity:.3}to{transform:none;opacity:1}}
+@media(max-width:800px){.ep-grid{grid-template-columns:1fr}.phone-wrap{order:-1}.phone{width:min(210px,58vw)}}
+.sbox{margin-top:24px;padding:18px;border:2px solid var(--edge);border-radius:14px;background:var(--sf);box-shadow:4px 4px 0 var(--shade)}
+.sbox h3{font-size:22px;margin-bottom:8px}
+.sbox p{max-width:70ch;margin-top:8px}
+.slinks{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-weight:600}
+.slinks a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.tl{margin-top:18px;padding-top:12px;border-top:2px dashed var(--line)}
+.tl h3{font-size:16px!important;margin:0 0 2px!important}
+.tl ul{margin:0;padding-left:20px}
+.tl a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+ol.stp{margin:6px 0 0;padding-left:22px}ol.stp li{margin:5px 0}
+/* lower sections */
+.how{background:var(--sf)}
+.how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.how h2{font-size:28px;margin-bottom:8px}
+.how p{color:var(--soft);max-width:52ch}
+.how a{color:var(--ink);font-weight:600;display:inline-block;padding:10px 0}
+footer{padding:22px max(5vw,16px) 34px;font-size:15px;color:var(--soft)}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr;grid-template-areas:"t" "s" "f"}.hero h1{font-size:clamp(34px,9.4vw,52px)}.lede{font-size:18px;margin:12px 0 18px}.btn{padding:0 16px}.stage{--w:132px;height:336px;margin-top:10px}.face{font-size:16px}.sign{top:calc(44px + var(--i)*40px)}.stat{margin-top:8px}.seg button{padding:0 8px;font-size:16px}.tabs{gap:0}.tabs button{padding:0 6px;font-size:16px}.tools{grid-template-columns:minmax(0,1fr) auto}.tools input{grid-column:1/-1}}
+@media(max-width:340px){.tabs button{font-size:13px;padding:0 2px}}
+@media(max-width:440px){.btns{gap:8px}.btns .btn{flex:1 1 40%;padding:0 8px;font-size:16px;white-space:nowrap}.btns #spin{flex-basis:100%}}
+@media(max-width:380px){.seg{padding-left:10px;padding-right:10px}.seg button{padding:0 6px;font-size:15px}.tabs{padding:8px 2px 0;gap:0}.tabs button{padding:0 3px;font-size:14.5px}}
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:.26s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#careers">Skip to careers</a>
 
-<style>
-.hero{background:var(--saf);color:#24150a}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:28px}
-.logo{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--saf);display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif}
-.hero h1{font-size:clamp(40px,6vw,64px);text-wrap:balance}
-.hero p{font-size:18px;max-width:34ch;margin:16px 0 24px}
-.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#24150a;color:#fff;font-weight:600;text-decoration:none}
-.cta+.cta{background:transparent;color:#24150a;border:2px solid #24150a;margin-left:8px}
-.post{width:100%;height:auto;display:block}
-.post .sway{transform-origin:300px 380px;animation:sway 6s ease-in-out infinite}
-@keyframes sway{50%{transform:rotate(-1.2deg)}}
-.stat{margin-top:22px;font-size:14px;max-width:40ch}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.cta+.cta{margin:10px 0 0}}
-</style>
+<div class="road" aria-hidden="true"></div>
 <header class="band hero">
+ <div class="glow" id="glow" aria-hidden="true"></div>
  <div class="wrap">
-  <div>
-   <div class="brand"><span class="logo">SKC</span>Sharmaji Ka Career</div>
-   <h1>Sharmaji's kid became a doctor. You have other options.</h1>
-   <p>Real people explain careers most students never hear about: what the job is, how to get in, and how to try it this week.</p>
-   <a class="cta" href="#careers">Explore careers</a><a class="cta" href="https://www.instagram.com/sharmaji_ka_career/">Watch on Instagram</a>
+  <div class="top">
+   <a class="brand" href="./"><span class="logo" aria-hidden="true">SKC</span>Sharmaji Ka Career</a>
+   <a class="insta" href="https://www.instagram.com/sharmaji_ka_career/" target="_blank" rel="noopener"><span class="wide">Follow on&nbsp;</span>Instagram</a>
+  </div>
+  <div class="hero-grid">
+   <div class="txt">
+    <h1>Sharmaji's kid became a doctor. You have other options.</h1>
+    <p class="lede"><span id="n1">37</span> careers most students never hear about: which stream you need, how to get in, what it costs, and how to try it this week.</p>
+    <div class="btns">
+     <a class="btn" href="#careers"><span>See all <span id="n3">37</span> careers</span></a>
+     <button class="btn ghost" type="button" data-quiz>Help me choose</button>
+     <button class="btn ghost" id="spin" type="button">Random career</button>
+    </div>
+   </div>
+   <div class="scol">
+    <div class="stage" id="stage">
+     <div class="ground"></div>
+     <div class="tilt"><div class="pole"></div><div class="signs" id="signs"></div></div>
+    </div>
+    <p class="hint" id="hint">Spin the signpost and new careers appear. Tap an arrow to open one.</p>
+    <p class="seen" id="seen" aria-live="polite"></p>
+    <div class="pills"><button class="tiltb" id="tiltb" type="button" aria-pressed="false" hidden>Tilt your phone to turn it</button></div>
+   </div>
    <p class="stat">In one survey of 10,000 Indian students, 93% knew of only seven career paths out of more than 250 (Mindler).</p>
   </div>
-  <svg class="post" viewBox="0 0 600 460" role="img" aria-label="A signpost with greyed-out arrows for doctor and engineer and bright arrows for other careers">
-   <ellipse cx="300" cy="440" rx="170" ry="14" fill="#24150a" opacity=".18"/>
-   <g class="sway">
-    <rect x="286" y="40" width="28" height="400" rx="6" fill="#fff4ea"/>
-    <rect x="300" y="40" width="14" height="400" rx="4" fill="#e8d6c6"/>
-    <circle cx="300" cy="40" r="20" fill="#24150a"/>
-   </g>
-   <g id="signs"></g>
-  </svg>
  </div>
 </header>
 
-<style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.search{flex:1 1 220px;min-height:44px;font-size:16px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--sf);color:var(--ink)}
-@media(min-width:900px){.bar{position:sticky}}
-</style>
-<nav class="bar" aria-label="Filter careers">
- <div class="wrap">
-  <div class="chips" id="chips"></div>
-  <input class="search" id="q" type="search" placeholder="Search: design, animals, law…" aria-label="Search careers">
- </div>
-</nav>
+<main>
+<nav class="seg" aria-label="Your stream"><div class="wrap" id="seg"></div></nav>
 
-<style>
-#careers h2{font-size:clamp(32px,4vw,44px)}
-.sub{color:var(--soft);margin:6px 0 24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
-.card{display:flex;flex-direction:column;gap:10px;text-align:left;padding:22px;border-radius:18px;border:2px solid var(--line);background:var(--sf);color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-3px);border-color:var(--saf)}
-.card h3{font-size:26px}
-.card p{margin:0;color:var(--soft)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
-.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sun);color:#24150a}
-.badge.live{background:var(--mag);color:#fff}
-.empty{padding:40px 0;color:var(--soft)}
-</style>
-<main class="band" id="careers">
+<section class="band explore" id="careers">
  <div class="wrap">
-  <h2>Careers Sharmaji never mentioned</h2>
-  <p class="sub" id="count"></p>
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>No careers match that yet. Try another stream or word, or ask us to cover it.</p>
- </div>
-</main>
-
-<style>
-.ask{background:var(--ink);color:var(--bg)}
-.ask .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
-.ask h2{font-size:clamp(32px,4vw,44px)}
-.ask p{margin:10px 0 0;max-width:52ch;opacity:.85}
-.ask .cta{background:var(--saf);color:#24150a}
-@media(max-width:760px){.ask .wrap{grid-template-columns:1fr}}
-footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-</style>
-<section class="band ask">
- <div class="wrap">
-  <div>
-   <h2>Got a question for a professional?</h2>
-   <p>Send it on Instagram. We ask the best student questions in our next interviews, and we never share who asked.</p>
+  <h2>What can you become from your stream?</h2>
+  <ol class="steps"><li>Tap your stream in the bar above.</li><li>Tap any career card to open it.</li><li>Use the tabs inside to read about the job, the route, the money and the downsides.</li></ol>
+  <button class="qlink" type="button" data-quiz>Not sure what you want? Take the 1-minute quiz</button>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Search a career or subject" aria-label="Search careers" autocomplete="off" maxlength="60">
+   <select id="sort" aria-label="Sort careers">
+    <option value="az">A to Z</option>
+    <option value="cost">Lowest cost first</option>
+    <option value="pay">Highest starting pay first</option>
+    <option value="yrs">Shortest study first</option>
+   </select>
+   <button id="favb" type="button" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><span id="favn">Saved (0)</span></button>
   </div>
-  <div><a class="cta" href="https://www.instagram.com/sharmaji_ka_career/">Ask on Instagram</a></div>
+  <div class="cats" id="cats" role="group" aria-label="Filter by interest"></div>
+  <p class="sum" id="sum" aria-live="polite"></p>
+  <p class="legend">How to read a card: "Study" is the number of years after Class 12. For cost and pay, <span style="white-space:nowrap">₹ means low</span> and <span style="white-space:nowrap">₹₹₹₹ means very high</span>.</p>
+  <div id="list"></div>
+  <noscript><p class="empty">This site needs JavaScript switched on to show the careers.</p></noscript>
  </div>
 </section>
-<footer><div class="wrap"><span>Sharmaji Ka Career. A student project from Noida.</span><span>Facts are checked with the professional or an official site. Spot a mistake? Tell us on Instagram.</span></div></footer>
 
-<style>
-.ov{position:fixed;inset:0;z-index:20;background:rgba(20,10,4,.55);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:5vh 16px;opacity:0;transition:opacity .28s ease}
-.ov[hidden]{display:none}
-.ov.open{opacity:1}
-.panel{width:min(760px,100%);background:var(--bg);border-radius:22px;padding:clamp(22px,4vw,40px);border-top:10px solid var(--saf);transform:translateY(28px) scale(.98);transition:transform .34s cubic-bezier(.2,.8,.2,1)}
-.ov.open .panel{transform:none}
-.panel h2{font-size:clamp(34px,5vw,48px);margin:8px 0}
-.lead{font-size:18px;margin:0 0 20px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;border-radius:16px;background:var(--sf);border:2px solid var(--line)}
-.tab{min-height:48px;border:0;border-radius:11px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer;transition:background .2s,color .2s}
-.tab:hover{background:color-mix(in srgb,var(--saf) 18%,transparent)}
-.tab[aria-selected=true]{background:var(--saf);color:#24150a}
-.pane{margin-top:16px;border:2px solid var(--line);border-radius:18px;overflow:hidden;animation:rise .3s cubic-bezier(.2,.8,.2,1)}
-.pane[hidden]{display:none}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.pane h3{font-size:24px;padding:16px 20px;background:var(--sf);border-bottom:2px solid var(--line)}
-.row{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row dt{font-weight:600;color:var(--soft);font-size:15px}
-.row dd{margin:0}
-.pane.try{border-color:var(--sun)}
-.pane.try h3{background:var(--sun);color:#24150a;border-color:var(--sun)}
-.pending{color:var(--soft);font-style:italic}
-.close{float:right;min-width:44px;min-height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;transition:transform .2s}
-.close:hover{transform:rotate(90deg)}
-.watch{margin-top:20px}
-.card{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
-.card:hover{box-shadow:0 10px 24px -14px rgba(36,21,10,.45)}
-@media(max-width:600px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:1fr;gap:4px}}
-</style>
-<div class="ov" id="ov" hidden>
- <article class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="dt"></article>
-</div>
+<section class="band ep" id="episode">
+ <div class="wrap ep-grid">
+  <div class="ep-txt">
+   <span class="eptag">Episode 1, coming soon</span>
+   <h2>My didi is a UX designer. I asked her everything.</h2>
+   <p>What she does all day, what it pays, what she studied, and what she wishes she knew at 16. It is the first of our short interviews with people who do the careers on this site.</p>
+   <div class="ep-btns">
+    <a class="btn sun" href="https://www.instagram.com/sharmaji_ka_career/" target="_blank" rel="noopener">Follow to watch it</a>
+    <a class="btn line" href="#ux-designer" data-id="ux-designer">Read about UX design</a>
+   </div>
+   <p class="ep-next">Want a career covered next? Comment it on any of our reels.</p>
+  </div>
+  <div class="phone-wrap" aria-hidden="true">
+   <div class="phone" id="phone">
+    <div class="ph-back"></div>
+    <div class="ph-screen">
+     <div class="ph-bar"><i></i></div>
+     <div class="ph-head"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#24150a"/><circle cx="21" cy="27" r="9" fill="none" stroke="#fff4ea" stroke-width="3.5"/><circle cx="43" cy="27" r="9" fill="none" stroke="#fff4ea" stroke-width="3.5"/><path d="M30 27h4" stroke="#fff4ea" stroke-width="3.5"/><path d="M17 44c5-6 10-6 15-2 5-4 10-4 15 2-5 1-10 0-15-3-5 3-10 4-15 3z" fill="#ff7a1a"/></svg><span>sharmaji_ka_career</span></div>
+     <div class="ph-big">UX designer</div>
+     <div class="ph-q">"Didi, what do you<br>actually do all day?"</div>
+     <div class="ph-play"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div>
+     <div class="ph-cap">Episode 1</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band how">
+ <div class="wrap">
+  <div>
+   <h2>Where the facts come from</h2>
+   <p>We compared the entry rules for <span id="n2">12</span> careers with official websites in December 2026. The other careers are general guides. Cost and pay are rough ranges, not promises. Exam rules change every year, so open the Links tab on a career and check the official site before you decide anything.</p>
+  </div>
+  <div>
+   <h2>Interviews are coming</h2>
+   <p>People who do these jobs explain them in short videos on our Instagram. The first one is a UX designer. Found a mistake? Want another career added? <a href="https://www.instagram.com/sharmaji_ka_career/" target="_blank" rel="noopener">Message us on Instagram</a>.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">Made by a Class 11 student in India. Not professional career counselling. <a href="https://www.instagram.com/sharmaji_ka_career/" target="_blank" rel="noopener">@sharmaji_ka_career</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="dn">
+ <div class="sheet">
+  <div class="dh">
+   <div class="dh-row">
+    <span class="tag" id="dtag"></span><span class="sp"></span>
+    <button class="ib" id="dstar" type="button" aria-pressed="false" aria-label="Save this career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></button>
+    <button class="ib" id="dshare" type="button" aria-label="Share this career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12v7h14v-7"/></svg></button>
+    <button class="ib" id="dclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+   </div>
+   <h2 id="dn"></h2>
+   <p id="dl"></p>
+   <p class="trust" id="dtrust"></p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs" aria-label="About this career"></div>
+  <div class="tp" id="tp" role="tabpanel" tabindex="0"></div>
+  <div class="df"><span class="vh" id="said" aria-live="polite"></span><button id="dback" type="button">Back to list</button><a class="nx" id="dnext" href="#"></a></div>
+ </div>
+</dialog>
+
+<dialog id="qz" aria-labelledby="qh">
+ <div class="sheet">
+  <div class="dh">
+   <div class="dh-row"><span class="tag any" id="qstep"></span><span class="sp"></span>
+    <button class="ib" id="qclose" type="button" aria-label="Close quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+   <h2 id="qh"></h2>
+   <p id="qp"></p>
+  </div>
+  <div class="tp" id="qb"></div>
+  <div class="df"><button id="qback" type="button">Back</button><button class="nx" id="qnext" type="button">Next</button></div>
+ </div>
+</dialog>
 
 <script>
-{
-const IG="https://www.instagram.com/sharmaji_ka_career/";
-const PENDING="Coming with our interview";
-// Edit careers here. Set status to "live" once the interview reel is posted.
-// Leave a field as "" until it is checked with the professional or an official source.
-const careers=[
- {id:"ux-designer",name:"UX designer",streams:["PCM","PCB","Commerce","Arts"],status:"soon",
-  line:"Decides how an app or website feels to use, from where a button sits to why checkout takes three steps.",
-  day:"Talks to users, sketches screens, builds clickable mock-ups in tools like Figma, and tests them with real people.",
-  route:"Many study design after school through entrance exams such as UCEED or NID DAT. Others switch in from another degree.",
-  subjects:"Any stream can enter. Curiosity about people matters more than marks in one subject.",
-  cost:"",pay:"",
-  tryit:"Pick an app you find annoying. Sketch on paper how you would fix one screen, then show it to two friends and watch them use it.",
-  tags:"design apps people tech"},
- {id:"forensic-scientist",name:"Forensic scientist",streams:["PCB","PCM"],status:"soon",
-  line:"Uses science to examine evidence such as DNA, fingerprints and chemicals so courts can decide cases.",
-  day:"Lab work on samples, careful records, written reports, and sometimes explaining findings in court.",
-  route:"Usually a science degree, often a B.Sc or M.Sc in forensic science, after a science stream in Class 12.",
-  subjects:"Chemistry and biology matter most.",
-  cost:"",pay:"",
-  tryit:"Read how fingerprint matching works, then try lifting your own prints from a glass with cocoa powder and tape.",
-  tags:"crime law lab science biology chemistry"},
- {id:"patent-attorney",name:"Patent attorney",streams:["PCM","PCB"],status:"soon",
-  line:"Protects inventions by writing patents and arguing who owns an idea. Half scientist, half lawyer.",
-  day:"Reads inventions, writes very precise patent documents and handles disputes over who owns an idea.",
-  route:"In India this usually starts with a science or engineering degree and the Patent Agent Examination, with a law degree on top for attorney work.",
-  subjects:"Physics, chemistry or biology, plus strong English writing.",
-  cost:"",pay:"",
-  tryit:"Search Google Patents for an everyday object you own and read the first claim. Can you explain it in one line?",
-  tags:"law science invention writing"},
- {id:"game-designer",name:"Game designer",streams:["PCM","PCB","Commerce","Arts"],status:"soon",
-  line:"Invents the rules, levels and challenges that make a game fun to play.",
-  day:"Writes game ideas, builds rough versions, plays them over and over, and tweaks what is boring or unfair.",
-  route:"Some study game design or computer science. Many get in by showing small games they built themselves.",
-  subjects:"Any stream. Maths helps with balancing scores and difficulty.",
-  cost:"",pay:"",
-  tryit:"Make a one-page board game with your own rules and play it with friends. Change one rule after every round.",
-  tags:"games design tech fun"},
- {id:"actuary",name:"Actuary",streams:["PCM","Commerce"],status:"soon",
-  line:"Uses maths and statistics to price risk, so insurance and pension companies can keep their promises.",
-  day:"Builds models in spreadsheets and code to estimate things like how many claims a company will face next year.",
-  route:"In India, through the Institute of Actuaries of India, which runs an entrance test called ACET followed by a series of exams.",
-  subjects:"Maths is essential. Statistics and economics help.",
-  cost:"",pay:"",
-  tryit:"Work out the chance of rolling at least one six in four dice throws, then test it by rolling 50 times.",
-  tags:"maths money insurance statistics"},
- {id:"wildlife-biologist",name:"Wildlife biologist",streams:["PCB"],status:"soon",
-  line:"Studies animals in the wild to protect them, from tigers to frogs nobody has named yet.",
-  day:"Fieldwork with camera traps and surveys, then months of data analysis and writing reports.",
-  route:"Usually a biology or zoology degree, then a master's in wildlife science.",
-  subjects:"Biology, plus maths for analysing data.",
-  cost:"",pay:"",
-  tryit:"Photograph every bird in your society for a week and log them on a free citizen-science app.",
-  tags:"animals nature biology outdoors"}
+const CAREERS=[
+{id:"ux-designer",n:"UX designer",c:"make",st:"any",fit:[],
+ nl:"Any stream. UCEED, the entrance exam for B.Des at the IITs, is open to Science, Commerce and Arts students. IIT Guwahati and IIT Roorkee ask for PCM.",
+ line:"Decides how an app or website feels to use, from where a button sits to why checkout takes three steps.",
+ day:"Talks to users, sketches screens, builds clickable mock-ups in tools like Figma, and tests them with real people.",
+ route:"A 4-year B.Des through UCEED (IITs) or NID DAT, or a private design college. Many people also switch in after another degree by building a portfolio.",
+ subj:"No single subject. Curiosity about people, clear writing and some layout sense help.",yrs:4,
+ cost:"Government design schools cost a few lakh rupees a year. Private design colleges often cost much more.",cb:2,
+ pay:"Roughly ₹4 to 8 lakh a year to start. Top design schools and product companies pay more.",pb:3,
+ real:"Much of the job is meetings, research notes and redoing screens after feedback. A strong portfolio matters more than the name of the degree.",
+ tr:"Pick an app you find annoying. Sketch on paper how you would fix one screen, then watch two friends try your version.",
+ iv:"next",ck:1,src:[["UCEED, IIT Bombay","https://www.uceed.iitb.ac.in"]]},
+{id:"product-designer",n:"Product designer",c:"make",st:"any",fit:["PCM"],
+ nl:"Any stream for most design schools. A feel for physics and materials helps.",
+ line:"Designs physical things people use: chairs, helmets, water bottles, medical devices.",
+ day:"Sketches ideas, builds rough models from foam or 3D prints, tests them with users and works with engineers on how to manufacture them.",
+ route:"B.Des in product or industrial design through NID DAT or UCEED, or a private design college.",
+ subj:"Drawing, model-making and basic physics.",yrs:4,
+ cost:"Government design schools cost a few lakh rupees a year. Private colleges cost more.",cb:2,
+ pay:"Roughly ₹4 to 8 lakh a year to start.",pb:3,
+ real:"Seats at the well-known schools are few and the entrance tests are drawing and idea based, so practice matters more than marks.",
+ tr:"Redesign your school bag. List five things that annoy you about it, then build a paper or cardboard fix for one.",ck:0},
+{id:"animator",n:"Animator and VFX artist",c:"make",st:"any",fit:[],
+ nl:"Any stream. Studios hire on your showreel.",
+ line:"Makes characters move and builds the explosions, creatures and worlds you see in films, shows and games.",
+ day:"Works shot by shot in software such as Blender or Maya, fixes notes from a supervisor, and renders overnight.",
+ route:"A design or animation degree (NID and several private institutes), or self-taught with a strong showreel.",
+ subj:"Drawing, observation and patience. Maths helps for technical roles.",yrs:3,
+ cost:"Ranges from free online learning to several lakh rupees a year at private institutes.",cb:2,
+ pay:"Often ₹2 to 4 lakh a year at the start. It rises with skill and studio.",pb:1,
+ real:"Deadlines before a release can mean very long days, and junior pay is low. Indian studios do a lot of work for foreign films.",
+ tr:"Install Blender (free) and finish the well-known doughnut tutorial. If you enjoy the tenth hour, that is a good sign.",ck:0},
+{id:"fashion-designer",n:"Fashion designer",c:"make",st:"any",fit:["Arts"],
+ nl:"Any stream for NIFT's B.Des. NIFT's B.FTech (the technology course) needs Physics and Maths.",
+ line:"Designs clothes and accessories, from the first sketch to the finished piece in a shop.",
+ day:"Researches trends, sketches, chooses fabric, works with tailors and factories, and fixes samples that did not come out right.",
+ route:"B.Des at NIFT through the NIFT entrance exam (a creative test, a general test, then a situation test), or NID and private colleges.",
+ subj:"Drawing, colour sense and an interest in fabric. Business sense matters later.",yrs:4,
+ cost:"NIFT tuition was ₹1.5 lakh a semester in 2026, plus other fees and hostel.",cb:3,
+ pay:"Roughly ₹3 to 5 lakh a year to start.",pb:2,
+ real:"Most graduates work for brands and export houses, not their own label. The work is as much spreadsheets and factories as sketching.",
+ tr:"Take one old T-shirt and turn it into something else. Photograph each step.",
+ ck:1,src:[["NIFT","https://www.nift.ac.in"]]},
+{id:"game-designer",n:"Game designer",c:"make",st:"any",fit:["PCM"],
+ nl:"Any stream. Maths and coding help if you want to build games yourself.",
+ line:"Invents the rules, levels and challenges that make a game fun to play.",
+ day:"Writes game ideas, builds rough versions, plays them over and over, and changes what is boring or unfair.",
+ route:"A game design, design or computer science degree. Many get hired by showing small games they finished.",
+ subj:"Maths helps with balancing scores and difficulty. Writing and art help too.",yrs:4,
+ cost:"Depends on the degree. Free tools like Godot and Unity let you start today.",cb:2,
+ pay:"Roughly ₹3 to 6 lakh a year to start in India.",pb:2,
+ real:"Playing games and making them are different skills. India's game industry is growing but still small, so finished projects count for a lot.",
+ tr:"Make a one-page board game with your own rules and play it with friends. Change one rule after every round.",ck:0},
+{id:"filmmaker",home:["Arts"],n:"Filmmaker",c:"make",st:"any",fit:["Arts"],
+ nl:"Any stream. Film schools such as FTII admit graduates of any subject for their main courses.",
+ line:"Tells stories on screen as a director, cinematographer, editor or sound recordist.",
+ day:"On a shoot: long days solving problems with light, sound and people. Off a shoot: writing, pitching and editing.",
+ route:"Any degree, then a film school such as FTII or SRFTI. Or start as an assistant on sets and learn there.",
+ subj:"Literature, photography, theatre. Watching a lot of films with attention.",yrs:5,
+ cost:"Government film schools are far cheaper than private ones. Making short films on a phone costs almost nothing.",cb:2,
+ pay:"Irregular. Assistants earn modest monthly pay and most work is project by project.",pb:1,
+ real:"Income is uneven for years and the industry runs on who has seen your work. Most people start by assisting.",
+ tr:"Shoot a 60-second film on a phone with no dialogue. Edit it in a free app and show it to five people.",ck:0},
+{id:"journalist",home:["Arts"],n:"Journalist",c:"make",st:"any",fit:["Arts"],
+ nl:"Any stream. Newsrooms hire graduates of every subject.",
+ line:"Finds out what happened, checks it, and explains it to the public in text, video or audio.",
+ day:"Calls sources, reads documents, attends events, writes or records to a deadline, then gets edited.",
+ route:"A journalism or mass communication degree, or any degree followed by a postgraduate diploma such as the ones at IIMC.",
+ subj:"Writing, politics, economics, and at least one more language.",yrs:3,
+ cost:"Low at public universities. Private media schools cost more.",cb:1,
+ pay:"Roughly ₹2.5 to 5 lakh a year to start.",pb:1,
+ real:"Starting pay is low and hours are odd. Reporters with a specialism such as data, law, science or business are harder to replace.",
+ tr:"Report one real local story. Interview three people, check one fact with a document, and write 300 words.",ck:0},
+{id:"architect",n:"Architect",c:"build",st:["PCM"],need:"Physics + Maths",
+ nl:"Class 12 with Physics and Maths. You also need a score in NATA or JEE Main Paper 2.",
+ line:"Designs buildings and makes sure they can actually be built, are safe and feel good to be in.",
+ day:"Draws plans, builds 3D models, meets clients, coordinates with engineers and visits sites.",
+ route:"A 5-year B.Arch after NATA or JEE Main Paper 2, then registration with the Council of Architecture.",
+ subj:"Maths, physics and freehand drawing.",yrs:5,
+ cost:"Low at government colleges. Private colleges can cost a few lakh rupees a year for five years.",cb:2,
+ pay:"Often ₹2.5 to 4.5 lakh a year at the start.",pb:1,
+ real:"Five years of study with many all-night submissions, and starting pay that is lower than most people expect. Pay improves with your own practice.",
+ tr:"Measure your room and draw it to scale on graph paper. Then redesign it to fit a study corner.",
+ ck:1,src:[["NATA, Council of Architecture","https://www.nata.in"]]},
+{id:"urban-planner",n:"Urban planner",c:"build",st:"any",m:1,fit:["PCM"],
+ nl:"Maths in Class 12 is needed for B.Plan. Admission to the Schools of Planning and Architecture uses JEE Main Paper 2B.",
+ line:"Plans how a city grows: where roads, metro lines, parks, housing and markets should go.",
+ day:"Maps data, studies traffic and land use, writes plans, and sits in many meetings with government departments.",
+ route:"A 4-year B.Plan through JEE Main Paper 2B, or another degree followed by a master's in planning.",
+ subj:"Maths, geography and economics.",yrs:4,
+ cost:"Government planning schools are affordable.",cb:1,
+ pay:"Roughly ₹4 to 7 lakh a year to start.",pb:2,
+ real:"Much of the work is for or with government, so projects move slowly and politics shapes the result.",
+ tr:"Map your walk to school. Mark every spot that feels unsafe or wastes time, and propose one change.",ck:0},
+{id:"pilot",n:"Commercial pilot",c:"move",st:["PCM"],need:"Physics + Maths",
+ nl:"Physics and Maths in Class 12 are required today. In 2025 the regulator proposed opening training to Arts and Commerce students, and that change was still awaiting approval when we checked. You also need a Class 1 medical certificate.",
+ line:"Flies passenger or cargo aircraft for an airline.",
+ day:"Checks weather and fuel, briefs the crew, flies several sectors, and logs everything. Schedules change week to week.",
+ route:"Flying school for a Commercial Pilot Licence (200 flying hours and DGCA exams), then a type rating on a specific aircraft, then airline selection.",
+ subj:"Physics, maths, and clear English for radio calls.",yrs:2,
+ cost:"About ₹45 to 75 lakh for the licence, and a type rating can add more. This is one of the most expensive routes on this site.",cb:4,
+ pay:"First officers are reported to earn about ₹1.5 to 3 lakh a month at Indian airlines.",pb:4,
+ real:"A licence does not guarantee a job. Hiring rises and falls with the airline industry, and many families take large loans for training.",
+ tr:"Try a free flight simulator and learn to read a real airport chart. Then book an eye test, because the medical decides everything.",
+ ck:1,src:[["DGCA eligibility proposal, Business Standard","https://www.business-standard.com/india-news/dgca-pilot-training-arts-commerce-students-eligibility-125052700977_1.html"],["DGCA, the aviation regulator","https://www.dgca.gov.in"]]},
+{id:"air-traffic-controller",n:"Air traffic controller",c:"move",st:["PCM"],need:"Physics + Maths",
+ nl:"You need a B.Sc with Physics and Maths, or an engineering degree, so PCM in Class 12 is the practical route.",
+ line:"Guides aircraft safely through take-off, landing and the sky in between.",
+ day:"Works in shifts in a tower or radar room, speaking to pilots and keeping aircraft apart.",
+ route:"B.Sc (Physics and Maths) or B.E./B.Tech, then the Airports Authority of India exam for Junior Executive (Air Traffic Control), then training.",
+ subj:"Physics, maths, spoken English and calm under pressure.",yrs:3,
+ cost:"The cost of an ordinary science or engineering degree. Training after selection is paid for.",cb:1,
+ pay:"The government pay scale for a Junior Executive is ₹40,000 to ₹1,40,000 a month, plus allowances.",pb:3,
+ real:"A few hundred posts are advertised in a recruitment year and many thousands apply. The job means shift work and strict medical standards.",
+ tr:"Listen to live air traffic control audio online for ten minutes and try to follow one aircraft from approach to landing.",
+ ck:1,src:[["Airports Authority of India","https://www.aai.aero"]]},
+{id:"merchant-navy-officer",n:"Merchant navy officer",c:"move",st:["PCM"],need:"PCM",
+ nl:"PCM in Class 12 with at least 60% average, and 50% in English in Class 10 or 12. Eyesight and medical standards apply.",
+ line:"Runs cargo ships that carry almost everything the world trades, as a deck officer or marine engineer.",
+ day:"Keeps navigation or engine-room watch, supervises cargo, and maintains equipment. Contracts last months at sea, followed by months at home.",
+ route:"IMU-CET, then a 3-year B.Sc Nautical Science or a 4-year B.Tech Marine Engineering, then time at sea as a cadet and licence exams.",
+ subj:"Physics, maths and English.",yrs:3,
+ cost:"About ₹2.25 lakh for the first year at Indian Maritime University campuses. Private institutes vary.",cb:2,
+ pay:"Cadets get a small stipend. Junior officers earn far more than most graduates of their age while on board.",pb:4,
+ real:"You are away from family for months with limited internet. Getting a first cadet berth can be the hardest step.",
+ tr:"Track one cargo ship on a free ship-tracking site for a week and find out what it carries and where it stops.",
+ ck:1,src:[["Indian Maritime University","https://www.imu.edu.in"]]},
+{id:"astrophysicist",n:"Astrophysicist",c:"lab",st:["PCM"],need:"PCM",
+ nl:"PCM in Class 12. Research institutes ask for strong physics and maths.",
+ line:"Studies stars, galaxies and the universe using telescopes, satellites and a great deal of maths.",
+ day:"Writes code to analyse data, reads papers, applies for telescope time, teaches, and writes up results.",
+ route:"B.Sc Physics or a BS-MS at an IISER (through the IISER Aptitude Test), IISc or IIST, then a PhD.",
+ subj:"Physics, maths and programming.",yrs:9,
+ cost:"Public science institutes are affordable, and PhD students are paid a fellowship.",cb:1,
+ pay:"A monthly PhD fellowship first, then scientist or professor pay scales.",pb:2,
+ real:"It takes about nine years of study after school, and permanent research jobs are few. Many astrophysicists move into data science.",
+ tr:"Download free telescope images from a public archive and measure how one variable star changes brightness.",
+ ck:0,src:[["IISER admissions","https://www.iiseradmission.in"]]},
+{id:"data-scientist",n:"Data scientist",c:"num",st:"any",m:1,fit:["PCM","Commerce"],
+ nl:"Maths in Class 12 is needed for almost every route in.",
+ line:"Finds patterns in large amounts of data so companies, hospitals and governments can make better decisions.",
+ day:"Cleans messy data, writes code in Python or SQL, builds models, and explains results to people who do not code.",
+ route:"A degree in statistics, maths, computer science, economics or engineering. ISI's B.Stat and B.Math have their own entrance test.",
+ subj:"Maths, statistics and programming.",yrs:4,
+ cost:"Depends on the degree. Public universities are cheap, and a lot can be learned free online.",cb:1,
+ pay:"Roughly ₹6 to 12 lakh a year to start, with a wide spread.",pb:3,
+ real:"Most of the work is cleaning data, not building clever models. AI tools are changing the junior end of this job quickly.",
+ tr:"Put your class's test marks (no names) in a spreadsheet. Find the average, the spread, and one thing nobody noticed.",ck:0},
+{id:"cybersecurity-analyst",n:"Cybersecurity analyst",c:"num",st:"any",fit:["PCM"],
+ nl:"Any stream can enter through BCA or certifications, though many colleges ask for Maths or Computer Science. Engineering routes need PCM.",
+ line:"Protects companies and people from hackers by finding weak points before criminals do.",
+ day:"Monitors alerts, investigates suspicious activity, tests systems for holes, and writes reports on how to fix them.",
+ route:"BCA, B.Sc Computer Science or B.Tech, plus security certifications and practice on legal hacking labs.",
+ subj:"Computer science, networking basics and maths.",yrs:3,
+ cost:"The cost of a computing degree. Practice labs and many courses are free.",cb:1,
+ pay:"Roughly ₹4 to 8 lakh a year to start.",pb:3,
+ real:"Attacks happen at night and on holidays, so on-call work is common. Skills you can show count for more than marks.",
+ tr:"Create a free account on a legal practice site such as TryHackMe and finish the first beginner room.",ck:0},
+{id:"forensic-scientist",n:"Forensic scientist",c:"lab",st:["PCM","PCB"],need:"Science stream",
+ nl:"Science stream in Class 12. NFSU's 5-year B.Sc-M.Sc Forensic Science now admits through CUET-UG in Physics, Chemistry, Biology or Maths.",
+ line:"Examines evidence such as DNA, fingerprints, chemicals and digital devices so courts can decide cases.",
+ day:"Lab work on samples, careful record-keeping, written reports, and sometimes explaining findings in court.",
+ route:"B.Sc-M.Sc Forensic Science at the National Forensic Sciences University, or a B.Sc in a science subject followed by an M.Sc in forensic science.",
+ subj:"Chemistry and biology most of all.",yrs:5,
+ cost:"NFSU fees were about ₹65,000 a semester when we checked. Confirm on the current fee table.",cb:2,
+ pay:"Roughly ₹3 to 6 lakh a year to start. Government lab posts are filled through exams.",pb:2,
+ real:"It is slower and more paperwork-heavy than crime shows suggest, and government lab jobs are limited.",
+ tr:"Lift your own fingerprint from a glass using cocoa powder and clear tape, then compare its pattern with a friend's.",
+ ck:1,src:[["NFSU admissions","https://nfsu.ac.in/admission"]]},
+{id:"wildlife-biologist",n:"Wildlife biologist",c:"lab",st:["PCB"],need:"PCB",
+ nl:"PCB in Class 12 for a life-science degree.",
+ line:"Studies animals in the wild to protect them, from tigers to frogs nobody has named yet.",
+ day:"Fieldwork with camera traps and surveys, then months of data analysis and report writing.",
+ route:"B.Sc in zoology or life sciences, then an M.Sc in wildlife science at places such as the Wildlife Institute of India.",
+ subj:"Biology, plus maths for analysing data.",yrs:5,
+ cost:"Public universities and institutes are affordable.",cb:1,
+ pay:"Project and research fellow pay is modest for the first several years.",pb:1,
+ real:"There are few permanent posts, pay is low early on, and fieldwork means heat, leeches and long stretches away from home.",
+ tr:"Log every bird you see in your society for a week on a free citizen-science app such as eBird.",ck:0},
+{id:"genetic-counsellor",n:"Genetic counsellor",c:"lab",st:["PCB"],need:"PCB",
+ nl:"PCB in Class 12 for a life-science or biotechnology degree.",
+ line:"Explains genetic test results to families and helps them decide what to do next.",
+ day:"Meets patients, draws family health trees, interprets lab reports with doctors, and explains risk in plain words.",
+ route:"B.Sc in life sciences, genetics or biotechnology, then a master's in genetic counselling or human genetics.",
+ subj:"Biology and chemistry. Listening skills matter as much.",yrs:5,
+ cost:"The cost of a science degree and a master's.",cb:2,
+ pay:"Roughly ₹3 to 6 lakh a year to start.",pb:2,
+ real:"It is a new profession in India, so there are few courses and you may need to explain your job to employers.",
+ tr:"Draw your family tree for three generations and mark one trait, such as attached earlobes, to see how it passes down.",ck:0},
+{id:"physiotherapist",n:"Sports physiotherapist",c:"lab",st:["PCB"],need:"PCB",
+ nl:"PCB in Class 12. For 2026-27, admission to physiotherapy degrees was on Class 12 PCB marks. A rule requiring NEET has been deferred to 2027-28, so check before you apply.",
+ line:"Helps athletes and patients recover from injury and move without pain.",
+ day:"Assesses injuries, runs exercise and manual therapy sessions, and travels with teams if in sports.",
+ route:"Bachelor of Physiotherapy (BPT), about four and a half years with internship, then a master's for a sports specialism.",
+ subj:"Biology, especially anatomy, and physics.",yrs:5,
+ cost:"Low at government colleges. Private colleges cost more each year.",cb:2,
+ pay:"Roughly ₹2 to 4 lakh a year to start. Private practice and team roles pay more later.",pb:1,
+ real:"Starting salaries in hospitals are low. Work with sports teams is competitive and usually comes after years of experience.",
+ tr:"Learn the names of ten muscles and find them on your own body. Then learn one safe stretch for each.",
+ ck:1,src:[["NEET rule deferred, Medical Dialogues","https://medicaldialogues.in/news/education/medical-admissions/neet-not-mandatory-for-physiotherapy-occupational-therapy-admissions-this-year-requirement-deferred-to-2027-28-165924"]]},
+{id:"veterinarian",n:"Veterinarian",c:"lab",st:["PCB"],need:"PCB + NEET",
+ nl:"PCB in Class 12 and a NEET score.",
+ line:"Treats animals: pets, farm animals, zoo animals and wildlife.",
+ day:"Examines animals that cannot say where it hurts, operates, vaccinates, and advises owners or farmers.",
+ route:"NEET, then a five-and-a-half-year B.V.Sc & A.H. degree including internship.",
+ subj:"Biology and chemistry.",yrs:6,
+ cost:"Government veterinary colleges are affordable.",cb:1,
+ pay:"Roughly ₹4 to 8 lakh a year to start. Government veterinary officers are on state pay scales.",pb:2,
+ real:"Most jobs are with livestock and in rural postings, not pet clinics in cities. The hours can be long and the work is physical.",
+ tr:"Volunteer for a morning at an animal shelter and ask the vet what the three most common problems are.",ck:0},
+{id:"audiologist",n:"Audiologist and speech therapist",c:"lab",st:["PCB","PCM"],need:"Science stream",
+ nl:"Science stream in Class 12. Most colleges ask for Physics and Chemistry with Biology or Maths, so check each one.",
+ line:"Tests hearing, fits hearing aids, and helps children and adults who struggle to speak or swallow.",
+ day:"Runs hearing tests, tunes devices, and takes therapy sessions with children, stroke patients and singers.",
+ route:"A 4-year Bachelor in Audiology and Speech-Language Pathology (BASLP) with internship, then registration with the Rehabilitation Council of India.",
+ subj:"Biology, physics of sound, and patience.",yrs:4,
+ cost:"Government institutes are affordable.",cb:1,
+ pay:"Roughly ₹3 to 5 lakh a year to start.",pb:2,
+ real:"Few students know this course exists, so demand for graduates is steady. Progress with patients can be slow.",
+ tr:"Take a free online hearing check with headphones, then find out what the frequency numbers mean.",ck:0},
+{id:"research-scientist",n:"Research scientist",c:"lab",st:["PCM","PCB"],need:"Science stream",
+ nl:"Science stream in Class 12 with at least three of Physics, Chemistry, Maths and Biology, and 60% marks for the IISER route.",
+ line:"Runs experiments to discover things nobody knows yet, in biology, chemistry, physics or earth science.",
+ day:"Designs experiments, repeats them when they fail, analyses data, writes papers and applies for funding.",
+ route:"A 5-year BS-MS at an IISER through the IISER Aptitude Test, or a B.Sc and M.Sc, then a PhD.",
+ subj:"Whichever science you love, plus maths and writing.",yrs:10,
+ cost:"Public institutes are affordable, and PhD students are paid a fellowship.",cb:1,
+ pay:"A monthly PhD fellowship first. Scientist and faculty posts follow government pay scales.",pb:2,
+ real:"Around ten years of training, many failed experiments, and far fewer permanent jobs than PhD graduates.",
+ tr:"Design one fair test at home, such as which paper towel absorbs most. Write the method so a friend could repeat it.",
+ ck:1,src:[["IISER admissions","https://www.iiseradmission.in"]]},
+{id:"clinical-psychologist",home:["Arts"],n:"Clinical psychologist",c:"ppl",st:"any",fit:["PCB","Arts"],
+ nl:"Any stream can take a psychology degree. The licensing route changed recently, so read the note below.",
+ line:"Assesses and treats mental health conditions through talking therapies and psychological tests.",
+ day:"Sees clients for therapy, runs assessments, writes case notes, and works alongside psychiatrists.",
+ route:"The old M.Phil route has ended. The new route is a 4-year honours degree in psychology, then the RCI-regulated master's in clinical psychology, then registration with the Rehabilitation Council of India.",
+ subj:"Psychology, biology and statistics.",yrs:6,
+ cost:"Public universities are affordable. Seats in the RCI-approved master's are limited.",cb:2,
+ pay:"Roughly ₹3 to 6 lakh a year to start. Private practice grows slowly.",pb:2,
+ real:"Only people on the RCI register may call themselves clinical psychologists, and the rules are still changing. An ordinary M.A. in psychology is not enough.",
+ tr:"Read one free first-aid guide on how to listen to a friend in distress, and notice how hard it is not to give advice.",
+ ck:1,src:[["Rehabilitation Council of India","https://rehabcouncil.nic.in"]]},
+{id:"actuary",home:["Commerce"],n:"Actuary",c:"num",st:"any",m:1,fit:["PCM","Commerce"],
+ nl:"Any stream can sit the entrance test after Class 12 (with English). You need to enjoy maths.",
+ line:"Uses maths and statistics to price risk, so insurance and pension companies can keep their promises.",
+ day:"Builds models in spreadsheets and code to estimate things like how many claims a company will face next year.",
+ route:"Pass ACET, join the Institute of Actuaries of India as a student, then clear its exam papers one by one alongside any degree or job.",
+ subj:"Maths and statistics. Economics helps.",yrs:5,
+ cost:"You pay per exam, not college fees, so it is cheap compared with most professional courses.",cb:1,
+ pay:"Roughly ₹4 to 8 lakh a year after a few papers. Fully qualified actuaries earn far more.",pb:3,
+ real:"The papers are hard and most people take many years to finish them while working. Plenty stop halfway.",
+ tr:"Work out the chance of rolling at least one six in four dice throws, then test it by rolling 50 times.",
+ ck:1,src:[["ACET, Institute of Actuaries of India","https://actuariesindia.org/about-acet"]]},
+{id:"economist",home:["Commerce","Arts"],n:"Economist",c:"num",st:"any",m:1,fit:["Commerce","Arts","PCM"],
+ nl:"Any stream, but most strong economics degrees ask for Maths in Class 12.",
+ line:"Studies how people, companies and governments use money and resources, and advises on policy.",
+ day:"Reads data releases, runs statistical models, writes reports and briefs decision-makers.",
+ route:"B.A. (Hons) Economics through CUET or a university's own test, then a master's. Jobs include the RBI, banks, think tanks and the Indian Economic Service.",
+ subj:"Maths, statistics and economics.",yrs:5,
+ cost:"Low at public universities.",cb:1,
+ pay:"Roughly ₹5 to 10 lakh a year after a good master's.",pb:3,
+ real:"The interesting jobs nearly all need a master's and solid statistics. A bachelor's alone usually leads to general finance or analyst work.",
+ tr:"Track the price of five things your family buys for a month and work out your own household inflation rate.",ck:0},
+{id:"investment-banker",home:["Commerce"],n:"Investment banker",c:"biz",st:"any",fit:["Commerce"],
+ nl:"Any stream. Comfort with numbers is essential.",
+ line:"Helps companies raise money, buy other companies, or list on the stock market.",
+ day:"Builds financial models in spreadsheets, prepares presentations and works to client deadlines late into the night.",
+ route:"A commerce, economics or engineering degree from a strong college, often followed by an MBA or the CFA exams.",
+ subj:"Accounting, maths and economics.",yrs:5,
+ cost:"The MBA is the expensive part and can cost many lakh rupees.",cb:3,
+ pay:"High, but it depends heavily on which college and bank. Top MBA graduates start very well.",pb:4,
+ real:"Eighty-hour weeks are common in the early years, and the best-paid seats go to a small number of colleges.",
+ tr:"Pick a listed company you know. Read its latest annual report summary and work out how it actually makes money.",ck:0},
+{id:"product-manager",n:"Product manager",c:"biz",st:"any",fit:["PCM","Commerce"],
+ nl:"Any stream. There is no direct degree for it.",
+ line:"Decides what an app or product should do next, and gets designers and engineers to build it.",
+ day:"Talks to users, studies usage data, writes down what to build and why, and unblocks the team.",
+ route:"Usually reached after a few years as an engineer, designer or analyst, or after an MBA. Some companies hire graduates as associate product managers.",
+ subj:"Clear writing, basic data skills and understanding people.",yrs:4,
+ cost:"Depends on the degree you take first.",cb:2,
+ pay:"High at technology companies, though entry-level seats are few.",pb:4,
+ real:"You carry responsibility without authority, because nobody reports to you. It is rarely anyone's first job.",
+ tr:"Pick an app you use daily. Write one page on a feature it should add, who it is for, and how you would know it worked.",ck:0},
+{id:"sports-manager",home:["Commerce"],n:"Sports manager",c:"biz",st:"any",fit:["Commerce"],
+ nl:"Any stream.",
+ line:"Runs the business side of sport: teams, leagues, events, sponsorships and athletes' careers.",
+ day:"Negotiates with sponsors, plans match days, manages budgets and handles athletes' schedules.",
+ route:"BBA in sports management, or any degree followed by a postgraduate diploma or MBA in sports management.",
+ subj:"Business studies, communication, and real knowledge of at least one sport.",yrs:3,
+ cost:"Private sports management courses can be costly.",cb:2,
+ pay:"Roughly ₹3 to 5 lakh a year to start.",pb:2,
+ real:"Many people want to work in sport and starting pay is low. Internships and contacts matter more than the certificate.",
+ tr:"Volunteer to organise a school or society tournament: fixtures, scoring, one sponsor and a budget.",ck:0},
+{id:"chef",n:"Chef",c:"biz",st:"any",fit:[],
+ nl:"Any stream. English in Class 12 is needed for the national hotel management entrance.",
+ line:"Cooks professionally and, in time, runs a kitchen, its menu, its staff and its costs.",
+ day:"Preps for hours, cooks through a hot and noisy service, cleans down, orders stock, and repeats.",
+ route:"B.Sc in Hospitality and Hotel Administration at an IHM through NCHM JEE, or a culinary diploma, then years working up from junior cook.",
+ subj:"Food science, basic maths for costing, and stamina.",yrs:3,
+ cost:"Government hotel management institutes are affordable. Private culinary schools cost far more.",cb:2,
+ pay:"Low at the start for junior cooks. Head chefs and owners earn well.",pb:1,
+ real:"Twelve-hour shifts on your feet, weekends and festivals at work, and low pay for the first several years.",
+ tr:"Cook one dish five times in a week. Change one thing each time and write down what happened.",ck:0},
+{id:"corporate-lawyer",home:["Arts"],n:"Corporate lawyer",c:"ppl",st:"any",fit:["Arts","Commerce"],
+ nl:"Any stream.",
+ line:"Advises companies on contracts, deals, disputes and staying inside the law.",
+ day:"Reads and drafts long documents, researches case law, negotiates wording and advises clients.",
+ route:"CLAT or another law entrance, then a 5-year integrated law degree, then enrolment with a State Bar Council.",
+ subj:"English, reasoning, and political science or economics.",yrs:5,
+ cost:"National Law Universities cost a few lakh rupees a year.",cb:3,
+ pay:"Very high at top law firms, which hire mostly from the leading law schools. Much lower elsewhere.",pb:3,
+ real:"The gap between the top few colleges and the rest is large. Law firm hours are long and the reading never ends.",
+ tr:"Read the terms and conditions of one app you use, start to finish. List three things you agreed to without knowing.",ck:0},
+{id:"patent-attorney",n:"Patent attorney",c:"ppl",st:["PCM","PCB"],need:"Science stream",
+ nl:"You need a science or engineering degree to qualify as a patent agent, so the Science stream is the route.",
+ line:"Protects inventions by writing patents and arguing over who owns an idea. Half scientist, half lawyer.",
+ day:"Studies an invention, searches for earlier ones, and writes very precise documents describing what is new.",
+ route:"A science or engineering degree and the Patent Agent Examination. A law degree is added for court work.",
+ subj:"Your science subject, plus strong written English.",yrs:4,
+ cost:"The cost of a science or engineering degree.",cb:2,
+ pay:"Roughly ₹4 to 8 lakh a year to start.",pb:2,
+ real:"The work is detailed reading and writing all day. It suits people who like both science and language.",
+ tr:"Search Google Patents for an everyday object you own and read its first claim. Try to explain it in one line.",ck:0},
+{id:"policy-analyst",home:["Arts"],n:"Policy analyst",c:"ppl",st:"any",fit:["Arts"],
+ nl:"Any stream.",
+ line:"Researches problems such as air pollution or school dropouts and recommends what governments should do.",
+ day:"Reads research, analyses data, interviews people affected, and writes briefs for officials and the public.",
+ route:"A degree in economics, political science, law or public policy, usually followed by a master's in public policy.",
+ subj:"Economics, political science, statistics and writing.",yrs:5,
+ cost:"Low at public universities. Private public-policy schools cost more.",cb:2,
+ pay:"Roughly ₹4 to 8 lakh a year to start at think tanks.",pb:2,
+ real:"Your best report may be ignored for political reasons. Many jobs run on short research grants.",
+ tr:"Pick one local rule, such as a plastic ban. Find out whether it is followed, why or why not, and write a one-page fix.",ck:0},
+{id:"diplomat",home:["Arts"],n:"Diplomat (IFS)",c:"ppl",st:"any",fit:["Arts"],
+ nl:"Any stream and any degree.",
+ line:"Represents India abroad: negotiates with other countries, helps Indians overseas and reports on world events.",
+ day:"Meetings, written reports to Delhi, visa and consular work, and hosting official events. Postings change country every few years.",
+ route:"Any bachelor's degree, then the UPSC Civil Services Examination with a rank high enough for the Indian Foreign Service.",
+ subj:"History, politics, economics, and languages.",yrs:3,
+ cost:"The degree can be cheap. Many candidates spend on coaching and on years of attempts.",cb:1,
+ pay:"Central government officer pay scale, with extra allowances and housing during foreign postings.",pb:3,
+ real:"Only a few dozen people enter the service each year from several lakh applicants, and most candidates need more than one attempt.",
+ tr:"Pick one country. Read about its relations with India for a week and write a 200-word brief as if for a minister.",ck:0},
+{id:"archaeologist",home:["Arts"],n:"Archaeologist",c:"ppl",st:"any",fit:["Arts"],
+ nl:"Any stream. History in Class 12 helps.",
+ line:"Digs up and studies what past people left behind, from Harappan cities to medieval coins.",
+ day:"On a dig: careful excavation, drawing and recording under the sun. Off a dig: lab analysis and writing.",
+ route:"B.A. in history or archaeology, then an M.A. in archaeology or a postgraduate diploma from the Archaeological Survey of India's institute.",
+ subj:"History and geography. Chemistry helps with dating methods.",yrs:5,
+ cost:"Low at public universities.",cb:1,
+ pay:"Roughly ₹3 to 5 lakh a year to start. Government posts are few.",pb:1,
+ real:"Jobs are scarce and mostly in government, universities and museums. Excavation seasons are short and physically hard.",
+ tr:"Visit the nearest protected monument and read every board. Then find one thing the boards did not explain.",ck:0},
+{id:"translator",home:["Arts"],n:"Translator and interpreter",c:"ppl",st:"any",fit:["Arts"],
+ nl:"Any stream.",
+ line:"Carries meaning between languages, in writing as a translator or live as an interpreter.",
+ day:"Translates documents, subtitles or books to deadlines, or interprets in meetings, courts and conferences.",
+ route:"A B.A. in a foreign language at a university such as JNU or DU, plus official proficiency exams for that language.",
+ subj:"Two languages at a very high level, and wide general knowledge.",yrs:3,
+ cost:"Low at public universities.",cb:1,
+ pay:"Roughly ₹3 to 6 lakh a year to start. Languages such as Japanese and German usually pay more.",pb:2,
+ real:"Machine translation now handles routine text, so the work that pays is specialised: legal, medical, literary and live interpreting.",
+ tr:"Translate a one-minute video into another language you know, with subtitles, and ask a native speaker to mark it.",ck:0},
+{id:"sign-language-interpreter",n:"Sign language interpreter",c:"ppl",st:"any",fit:[],
+ nl:"Any stream. Courses admit after Class 12.",
+ line:"Interprets between Indian Sign Language and spoken language for Deaf people in schools, hospitals, courts and on TV.",
+ day:"Interprets lessons, appointments, events or news broadcasts, switching between two languages in real time.",
+ route:"A Diploma in Indian Sign Language Interpretation at ISLRTC in Delhi or another recognised centre.",
+ subj:"Language ability and good memory.",yrs:2,
+ cost:"Low. The diploma is offered at government-backed centres.",cb:1,
+ pay:"Roughly ₹2.5 to 5 lakh a year to start. Freelance interpreters are paid by the hour or day.",pb:1,
+ real:"India has very few trained interpreters for a large Deaf population, so demand is real, but many jobs are freelance.",
+ tr:"Learn the Indian Sign Language alphabet from ISLRTC's free videos and fingerspell your name.",ck:0},
+{id:"armed-forces-officer",n:"Armed forces officer (NDA)",c:"move",st:"any",fit:["PCM"],
+ nl:"Any stream for the Army wing. The Navy and Air Force wings need Physics and Maths in Class 12. Age and medical limits apply.",
+ line:"Leads soldiers, sailors or aircrew as a commissioned officer in the Army, Navy or Air Force.",
+ day:"Training, leading a unit, planning operations and looking after the people under your command. Postings change every few years.",
+ route:"The UPSC NDA exam after Class 12 (age about 16.5 to 19.5), then the SSB interview and a medical, then training at the National Defence Academy.",
+ subj:"Maths and general knowledge for the exam. Fitness and leadership for the interview.",yrs:4,
+ cost:"Training is paid for by the government.",cb:1,
+ pay:"Officers start on the central government officer pay scale, with military service pay and allowances.",pb:3,
+ real:"Several lakh students apply for a few hundred seats, and the five-day SSB interview rejects most. Service life means risk and frequent moves.",
+ tr:"Time yourself on a 2.4 km run and solve one past NDA maths paper. That tells you where you stand today.",
+ ck:1,src:[["Union Public Service Commission","https://upsc.gov.in"]]},
+{id:"chartered-accountant",n:"Chartered accountant (CA)",c:"biz",st:"any",fit:["Commerce"],home:["Commerce"],
+ nl:"Any stream. ICAI lets you register after Class 12 whether you studied Science, Commerce or Arts. Commerce students already know much of the Foundation syllabus.",
+ line:"Audits company accounts, plans tax, and advises businesses and people on money and the law.",
+ day:"Checks a company's books during audit season, prepares tax returns, advises clients on finance decisions, and makes sure businesses follow accounting and tax rules.",
+ route:"Register with ICAI after Class 12, clear CA Foundation, then CA Intermediate, complete two years of practical training called articleship, and clear CA Final.",
+ subj:"Accountancy, business studies and maths help most.",yrs:5,
+ cost:"ICAI's own course fees are low compared with most degrees. Coaching, if you take it, is usually the bigger cost.",cb:1,
+ pay:"Usually higher than most commerce graduates at the start, and it rises steeply with experience.",pb:3,
+ real:"The exams are known for low pass rates, and many students need more than one attempt at a level.",
+ tr:"Track your family's spending for one month and make a simple income-and-expenses statement. If that felt satisfying, look at the CA Foundation syllabus.",
+ ck:1,src:[["Institute of Chartered Accountants of India (ICAI)","https://www.icai.org"]]},
+{id:"company-secretary",n:"Company secretary (CS)",c:"biz",st:"any",fit:["Commerce","Arts"],home:["Commerce"],
+ nl:"Any stream. CSEET, the entry test, is open to students who have passed Class 12 or are appearing for it.",
+ line:"Makes sure a company follows company law: board meetings, official filings and shareholder rules.",
+ day:"Prepares papers for board meetings, files documents with regulators, advises directors on legal rules, and keeps the company's official records correct.",
+ route:"Clear CSEET, run by ICSI, after Class 12. Then clear the CS Executive and CS Professional levels, with practical training along the way.",
+ subj:"Business studies, accountancy, economics and good English.",yrs:3,
+ cost:"ICSI's fees are low compared with most degrees.",cb:1,
+ pay:"Modest at small firms. Listed companies and large firms pay much more.",pb:2,
+ real:"It is mostly desk work and paperwork. Growth often depends on adding a law degree or getting into a listed company.",
+ tr:"Open the annual report of a listed company you know and read the board of directors section. Write down three decisions the board took.",
+ ck:1,src:[["Institute of Company Secretaries of India (ICSI)","https://www.icsi.edu"]]},
+{id:"civil-servant",n:"Civil servant (IAS, IPS)",c:"ppl",st:"any",fit:["Arts"],home:["Arts"],
+ nl:"Any stream and any degree. You must be at least 21 to sit the exam. The upper age limit and number of attempts depend on your category, so check the UPSC notice.",
+ line:"Runs the government on the ground: districts, police, policy and public services.",
+ day:"Depends on the service. A young IAS officer might handle land records, elections, disaster relief and welfare schemes for a district in the same week.",
+ route:"Finish any bachelor's degree, then clear the UPSC Civil Services Examination: prelims, mains and an interview. Your rank decides which service you get.",
+ subj:"History, polity, geography, economics and current affairs. Your degree can be in any subject.",yrs:3,
+ cost:"The degree can be cheap. Many candidates spend a lot on coaching and years of preparation.",cb:1,
+ pay:"Central government officer pay scale, with housing and other benefits.",pb:3,
+ real:"Only a tiny share of applicants get selected, and many spend several years preparing. Have a backup plan alongside.",
+ tr:"Read one newspaper editorial a day for a week and write a five-line summary of each, in your own words.",
+ ck:1,src:[["Union Public Service Commission","https://upsc.gov.in"]]},
+{id:"social-worker",n:"Social worker",c:"ppl",st:"any",fit:["Arts"],home:["Arts"],
+ nl:"Any stream. Bachelor of Social Work courses admit students from every subject after Class 12.",
+ line:"Works with families, children, patients and communities on real problems like poverty, abuse, illness and disability.",
+ day:"Visits homes and communities, runs programmes for NGOs or hospitals, keeps case records, and connects people to government schemes they qualify for.",
+ route:"A Bachelor of Social Work (BSW) after Class 12, then a Master of Social Work (MSW). Or any degree followed by an MSW.",
+ subj:"Sociology, psychology, political science and a local language.",yrs:5,
+ cost:"Public universities and TISS cost far less than most private colleges.",cb:1,
+ pay:"Modest at the start, and NGOs vary a lot. Company CSR teams and international organisations pay more.",pb:1,
+ real:"The pay is low for how emotionally heavy the work is, and burnout is common.",
+ tr:"Volunteer for a weekend with a local NGO. Write down the three biggest problems the people they serve are facing.",
+ ck:1,src:[["TISS admissions","https://admissions.tiss.ac.in"]]}
 ];
-const streams=["All","PCM","PCB","Commerce","Arts"];
-let pick="All",query="";
-try{pick=localStorage.getItem("skc-stream")||"All"}catch(e){}
-if(!streams.includes(pick))pick="All";
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L={
+ uceed:["UCEED, the IIT design entrance","https://www.uceed.iitb.ac.in"],
+ nid:["NID admissions","https://admissions.nid.edu"],
+ nift:["NIFT","https://www.nift.ac.in"],
+ jee:["JEE Main, NTA","https://jeemain.nta.nic.in"],
+ cuet:["CUET-UG, NTA","https://cuet.nta.nic.in"],
+ neet:["NEET-UG, NTA","https://neet.nta.nic.in"],
+ upsc:["Union Public Service Commission","https://upsc.gov.in"],
+ rci:["Rehabilitation Council of India","https://rehabcouncil.nic.in"],
+ iiser:["IISER admissions","https://www.iiseradmission.in"],
+ cat:["CAT, the IIM entrance","https://iimcat.ac.in"],
+ nfsu:["National Forensic Sciences University","https://nfsu.ac.in"]
+};
+const MORE={
+"ux-designer":{ex:["UCEED","NID DAT"],col:["IDC School of Design, IIT Bombay","National Institute of Design, Ahmedabad","Department of Design, IIT Guwahati","Srishti Manipal Institute, Bengaluru"],
+ wk:"Product and app companies, banks and fintech firms, IT services companies, design studios, or freelance.",
+ up:"Junior designer, then senior designer, then design lead or manager. Some move into user research or product management.",
+ sim:["product-designer","product-manager","game-designer"],ln:[L.uceed,L.nid,["Laws of UX, a free primer","https://lawsofux.com"]]},
+"product-designer":{ex:["NID DAT","UCEED"],col:["National Institute of Design, Ahmedabad","IDC School of Design, IIT Bombay","Department of Design, IIT Delhi","MIT Institute of Design, Pune"],
+ wk:"Appliance and consumer goods makers, car and bike companies, furniture and lighting brands, medical device firms, design consultancies.",
+ up:"Junior designer, then senior designer, then design lead. Many later start their own studio or product brand.",
+ sim:["ux-designer","architect","fashion-designer"],ln:[L.nid,L.uceed]},
+"animator":{ex:["NID DAT","UCEED"],col:["National Institute of Design, Ahmedabad (Animation Film Design)","IDC School of Design, IIT Bombay","Srishti Manipal Institute, Bengaluru"],
+ wk:"Animation and VFX studios, game studios, advertising agencies, film and streaming productions.",
+ up:"Junior artist, then mid and senior artist, then lead or supervisor. Specialising (rigging, lighting, compositing) raises pay.",
+ sim:["game-designer","filmmaker","ux-designer"],ln:[["Blender, free 3D software","https://www.blender.org"],L.nid]},
+"fashion-designer":{ex:["NIFT entrance exam","NID DAT"],col:["NIFT Delhi","NIFT Mumbai","NIFT Bengaluru","National Institute of Design, Ahmedabad (Apparel Design)","Pearl Academy"],
+ wk:"Clothing brands, export houses, retail chains, designer labels, costume departments, or your own label.",
+ up:"Assistant designer, then designer, then senior designer or head of design. Merchandising and buying are common side routes.",
+ sim:["product-designer","animator","filmmaker"],ln:[L.nift,L.nid]},
+"game-designer":{ex:["NID DAT","UCEED","JEE Main for computer science"],col:["National Institute of Design (Digital Game Design, a master's course)","IDC School of Design, IIT Bombay","Srishti Manipal Institute, Bengaluru","Any computer science degree"],
+ wk:"Mobile game studios, console and PC studios, ed-tech and gamified-app companies, or as an independent developer.",
+ up:"Junior or level designer, then game designer, then lead designer or creative director.",
+ sim:["animator","ux-designer","data-scientist"],ln:[["Godot, a free game engine","https://godotengine.org"],["Unity Learn, free courses","https://learn.unity.com"]]},
+"filmmaker":{ex:["FTII and SRFTI entrance tests (after graduation)"],col:["Film and Television Institute of India, Pune","Satyajit Ray Film and Television Institute, Kolkata","AJK Mass Communication Research Centre, Jamia Millia Islamia","Whistling Woods International, Mumbai"],
+ wk:"Film and web-series sets, advertising production houses, documentary teams, news and YouTube channels.",
+ up:"Assistant, then associate, then head of department (director, cinematographer, editor). Many freelance for years.",
+ sim:["animator","journalist","fashion-designer"],ln:[["FTII, Pune","https://www.ftii.ac.in"],["SRFTI, Kolkata","https://srfti.ac.in"]]},
+"journalist":{ex:["CUET-UG for university courses","Institute entrance tests after graduation"],col:["Indian Institute of Mass Communication, Delhi","Asian College of Journalism, Chennai","AJK Mass Communication Research Centre, Jamia Millia Islamia","Delhi University colleges (B.A. Journalism)"],
+ wk:"Newspapers, TV and digital newsrooms, news agencies, magazines, podcasts, fact-checking units.",
+ up:"Trainee reporter or sub-editor, then correspondent, then senior editor or bureau chief.",
+ sim:["policy-analyst","filmmaker","translator"],ln:[["IIMC","https://iimc.gov.in"],["Asian College of Journalism","https://www.asianmedia.org"],L.cuet]},
+"architect":{ex:["NATA","JEE Main Paper 2A"],col:["School of Planning and Architecture, Delhi","IIT Roorkee","IIT Kharagpur","CEPT University, Ahmedabad","Sir J.J. College of Architecture, Mumbai"],
+ wk:"Architecture firms, real-estate developers, government works departments, interior and landscape studios, or your own practice.",
+ up:"Intern, then junior architect, then project architect, then partner or your own firm.",
+ sim:["urban-planner","product-designer","archaeologist"],ln:[["NATA","https://www.nata.in"],["Council of Architecture","https://www.coa.gov.in"],L.jee]},
+"urban-planner":{ex:["JEE Main Paper 2B"],col:["School of Planning and Architecture, Delhi","School of Planning and Architecture, Bhopal","School of Planning and Architecture, Vijayawada","CEPT University, Ahmedabad"],
+ wk:"City development authorities, metro and smart-city projects, planning consultancies, research institutes, international development agencies.",
+ up:"Assistant planner, then planner, then senior or chief town planner.",
+ sim:["architect","policy-analyst","economist"],ln:[L.jee,["School of Planning and Architecture, Delhi","https://spa.ac.in"],["Institute of Town Planners, India","https://www.itpi.org.in"]]},
+"pilot":{ex:["DGCA licence papers","Class 2 then Class 1 medical","Airline cadet selection tests"],col:["Indira Gandhi Rashtriya Uran Akademi (IGRUA), Amethi","Other DGCA-approved flying schools","Airline cadet pilot programmes"],
+ wk:"Passenger airlines, cargo airlines, charter and private-jet operators, flying schools as an instructor.",
+ up:"Trainee, then first officer, then captain after enough flying hours. Later: training captain or examiner.",
+ sim:["air-traffic-controller","merchant-navy-officer","armed-forces-officer"],ln:[["IGRUA, the government flying academy","https://igrua.gov.in"]]},
+"air-traffic-controller":{ex:["AAI Junior Executive (Air Traffic Control) exam"],col:["Any B.Sc with Physics and Maths, or B.Tech","Training after selection at the Civil Aviation Training College, Prayagraj"],
+ wk:"Airports Authority of India control towers and radar centres across the country.",
+ up:"Junior Executive, then Assistant Manager, Manager and upward through the AAI grades.",
+ fact:"The AAI advertised 309 of these posts in 2025.",
+ sim:["pilot","merchant-navy-officer","armed-forces-officer"],ln:[]},
+"merchant-navy-officer":{ex:["IMU-CET","Shipping company sponsorship tests"],col:["Indian Maritime University campuses in Chennai, Kolkata, Mumbai and Navi Mumbai","Tolani Maritime Institute, Pune","Other institutes approved by the Directorate General of Shipping"],
+ wk:"Shipping companies running container ships, oil and gas tankers, bulk carriers and cruise ships. Later, shore jobs in ports and ship management.",
+ up:"Deck side: cadet, third officer, second officer, chief officer, captain. Engine side: junior engineer up to chief engineer.",
+ sim:["pilot","armed-forces-officer","air-traffic-controller"],ln:[["Directorate General of Shipping","https://www.dgshipping.gov.in"]]},
+"astrophysicist":{ex:["IISER Aptitude Test","JEE Advanced (for IISc and IIST)","JEST or JAM later, for PhD entry"],col:["Indian Institute of Science, Bengaluru","The seven IISERs","Indian Institute of Space Science and Technology, Thiruvananthapuram","PhD at IUCAA Pune, TIFR Mumbai or IIA Bengaluru"],
+ wk:"Research institutes, university physics departments, ISRO science teams, observatories, and data science jobs in industry.",
+ up:"PhD student, then postdoctoral fellow (often abroad), then faculty or scientist.",
+ sim:["research-scientist","data-scientist","pilot"],ln:[L.iiser,["IIST","https://www.iist.ac.in"],["IUCAA, Pune","https://www.iucaa.in"]]},
+"data-scientist":{ex:["ISI Admission Test","CUET-UG","JEE Main"],col:["Indian Statistical Institute, Kolkata (B.Stat)","Indian Statistical Institute, Bengaluru (B.Math)","Chennai Mathematical Institute","IIT Madras online BS in Data Science"],
+ wk:"Technology companies, banks, e-commerce, hospitals and pharma, consulting firms, government statistics offices.",
+ up:"Analyst, then data scientist, then senior or lead. Some move into machine-learning engineering or management.",
+ sim:["actuary","economist","cybersecurity-analyst"],ln:[["Indian Statistical Institute","https://www.isical.ac.in"],["IIT Madras BS in Data Science","https://study.iitm.ac.in/ds"],["Kaggle Learn, free short courses","https://www.kaggle.com/learn"]]},
+"cybersecurity-analyst":{ex:["JEE Main for B.Tech","College tests for BCA","Industry certificates later"],col:["Any B.Tech or B.Sc in computer science, or BCA","National Forensic Sciences University (cyber security courses)"],
+ wk:"Banks, IT services companies, security firms, government agencies such as CERT-In, and bug-bounty work.",
+ up:"Security operations analyst, then penetration tester or incident responder, then security architect or head of security.",
+ sim:["data-scientist","forensic-scientist","game-designer"],ln:[["TryHackMe, legal practice labs","https://tryhackme.com"],["CERT-In, India's cyber response team","https://www.cert-in.org.in"],L.nfsu]},
+"forensic-scientist":{ex:["CUET-UG (for NFSU)"],col:["National Forensic Sciences University, Gandhinagar","National Forensic Sciences University, Delhi campus","Banaras Hindu University, Varanasi"],
+ wk:"Central and state forensic science laboratories, police departments, private labs, banks' fraud teams, cyber forensics firms.",
+ up:"Scientific assistant, then scientific officer, then assistant director and director of a lab.",
+ sim:["cybersecurity-analyst","research-scientist","patent-attorney"],ln:[L.cuet]},
+"wildlife-biologist":{ex:["CUET-UG for B.Sc","Entrance tests for the M.Sc at WII and NCBS"],col:["Wildlife Institute of India, Dehradun (M.Sc)","National Centre for Biological Sciences, Bengaluru (M.Sc Wildlife Biology and Conservation)","Aligarh Muslim University (wildlife sciences)"],
+ wk:"Research institutes, conservation NGOs, forest departments (as a researcher), zoos, environmental consultancies.",
+ up:"Field assistant or project fellow, then PhD, then scientist, faculty or programme head at an NGO.",
+ sim:["veterinarian","research-scientist","archaeologist"],ln:[["Wildlife Institute of India","https://wii.gov.in"],["NCBS, Bengaluru","https://www.ncbs.res.in"],["eBird India","https://ebird.org/india"]]},
+"genetic-counsellor":{ex:["CUET-UG for B.Sc","University tests for the master's"],col:["Manipal Academy of Higher Education (M.Sc Genetic Counselling)","Guru Nanak Dev University, Amritsar (Human Genetics)"],
+ wk:"Hospitals with genetics clinics, fertility centres, cancer centres, diagnostic and genomics labs.",
+ up:"Trainee counsellor, then counsellor, then senior counsellor or head of a counselling team.",
+ sim:["clinical-psychologist","research-scientist","physiotherapist"],ln:[["MedlinePlus Genetics, plain-language reading","https://medlineplus.gov/genetics/"],["Manipal Academy of Higher Education","https://www.manipal.edu"]]},
+"physiotherapist":{ex:["Class 12 PCB marks or a university test (2026-27)","NEET-UG planned from 2027-28"],col:["Pt. Deendayal Upadhyaya National Institute for Persons with Physical Disabilities, Delhi","Christian Medical College, Vellore","Manipal College of Health Professions","Colleges under GGSIP University, Delhi"],
+ wk:"Hospitals, sports teams and academies, rehabilitation centres, gyms and clinics, or your own practice.",
+ up:"Intern, then staff physiotherapist, then senior or team physiotherapist, or clinic owner.",
+ sim:["audiologist","veterinarian","sports-manager"],ln:[["National Commission for Allied and Healthcare Professions","https://ncahp.abdm.gov.in"]]},
+"veterinarian":{ex:["NEET-UG","Veterinary Council of India counselling for all-India seats"],col:["Lala Lajpat Rai University of Veterinary and Animal Sciences, Hisar","Guru Angad Dev Veterinary and Animal Sciences University, Ludhiana","Madras Veterinary College, Chennai","Mumbai Veterinary College"],
+ wk:"State animal husbandry departments, dairy and poultry companies, pet clinics, zoos, wildlife rescue, the Army's veterinary corps.",
+ up:"Veterinary officer or junior vet, then senior vet, then specialist (after an M.V.Sc) or clinic owner.",
+ sim:["wildlife-biologist","physiotherapist","research-scientist"],ln:[["Veterinary Council of India","https://vci.dahd.gov.in/"],L.neet]},
+"audiologist":{ex:["Entrance tests run by AIISH and other institutes"],col:["All India Institute of Speech and Hearing, Mysuru","Ali Yavar Jung National Institute of Speech and Hearing Disabilities, Mumbai","PGIMER, Chandigarh","Kasturba Medical College, Mangaluru"],
+ wk:"Hospitals, hearing-aid and cochlear implant clinics, special schools, rehabilitation centres, or private practice.",
+ up:"Clinician, then senior clinician, then specialist after a master's, or your own clinic.",
+ sim:["physiotherapist","sign-language-interpreter","clinical-psychologist"],ln:[["All India Institute of Speech and Hearing","https://www.aiishmysore.in"],L.rci]},
+"research-scientist":{ex:["IISER Aptitude Test","JEE Advanced (for IISc)","NEST (for NISER)"],col:["Indian Institute of Science, Bengaluru","The seven IISERs","NISER, Bhubaneswar","B.Sc (Hons) at a strong university"],
+ wk:"Research institutes, universities, pharma and biotech companies, national labs such as CSIR and DRDO.",
+ up:"PhD student, then postdoctoral fellow, then scientist or assistant professor.",
+ fact:"There are seven IISERs, and one test (the IAT) covers all of them.",
+ sim:["astrophysicist","wildlife-biologist","forensic-scientist"],ln:[["NEST, for NISER","https://www.nestexam.in"],["Indian Institute of Science","https://iisc.ac.in"]]},
+"clinical-psychologist":{ex:["CUET-UG for B.A. or B.Sc Psychology","Institute tests for the clinical master's"],col:["NIMHANS, Bengaluru","Central Institute of Psychiatry, Ranchi","IHBAS, Delhi","Delhi University colleges (psychology honours)"],
+ wk:"Hospitals, mental health clinics, rehabilitation centres, schools and universities, or private practice.",
+ up:"Trainee, then registered clinical psychologist, then senior clinician, supervisor or your own practice.",
+ sim:["genetic-counsellor","audiologist","policy-analyst"],ln:[["NIMHANS","https://nimhans.ac.in"],L.cuet]},
+"actuary":{ex:["ACET","The Institute of Actuaries of India exam papers"],col:["No particular college is required","Many students take B.Sc Statistics, Maths or Actuarial Science alongside the papers"],
+ wk:"Life and general insurance companies, pension and employee-benefit consultancies, reinsurers, risk teams in banks.",
+ up:"Actuarial analyst, then Associate after the core papers, then Fellow and head of a pricing or risk team.",
+ fact:"You clear 13 papers to become a Fellow.",
+ sim:["data-scientist","economist","investment-banker"],ln:[]},
+"economist":{ex:["CUET-UG","ISI Admission Test","Indian Economic Service exam, after a master's"],col:["Delhi University colleges such as SRCC and St. Stephen's","Presidency University, Kolkata","Master's: Delhi School of Economics, ISI, IGIDR Mumbai"],
+ wk:"The Reserve Bank of India, ministries, banks and rating agencies, think tanks, consulting firms, international organisations.",
+ up:"Research analyst, then economist, then senior or chief economist. In government: the Indian Economic Service grades.",
+ sim:["policy-analyst","actuary","data-scientist"],ln:[L.cuet,["Delhi School of Economics","http://econdse.org"],["Reserve Bank of India","https://www.rbi.org.in"]]},
+"investment-banker":{ex:["CAT (for the IIMs)","CFA exams"],col:["Undergraduate: SRCC, St. Xavier's or an IIT","MBA: IIM Ahmedabad, IIM Bangalore, IIM Calcutta, ISB Hyderabad"],
+ wk:"Investment banks, boutique advisory firms, private equity and venture capital funds, corporate finance teams.",
+ up:"Analyst, then associate, then vice president, then director or managing director.",
+ sim:["economist","actuary","corporate-lawyer"],ln:[L.cat,["CFA Institute","https://www.cfainstitute.org"],["National Institute of Securities Markets","https://www.nism.ac.in"]]},
+"product-manager":{ex:["CAT, if you take the MBA route"],col:["Any degree works","Common routes: engineering then a tech job, or an MBA at an IIM or ISB"],
+ wk:"Technology companies, start-ups, banks and fintech firms, e-commerce and delivery apps.",
+ up:"Associate product manager, then product manager, then senior PM, then head of product.",
+ sim:["ux-designer","data-scientist","investment-banker"],ln:[["Silicon Valley Product Group, free articles","https://www.svpg.com/articles/"],L.cat]},
+"sports-manager":{ex:["Institute tests and interviews"],col:["International Institute of Sports Management, Mumbai","Symbiosis School of Sports Sciences, Pune","Any BBA followed by a sports management diploma"],
+ wk:"Leagues and franchises, sports marketing agencies, federations, event companies, athlete management firms.",
+ up:"Executive, then manager for a team, event or sponsor account, then head of operations or commercial.",
+ sim:["physiotherapist","product-manager","journalist"],ln:[["International Institute of Sports Management","https://iismworld.com"],["Sports Authority of India","https://sportsauthorityofindia.nic.in"]]},
+"chef":{ex:["NCHM JEE"],col:["IHM Pusa, Delhi","IHM Mumbai","IHM Bengaluru","Welcomgroup Graduate School of Hotel Administration, Manipal","Indian Culinary Institute"],
+ wk:"Hotels, restaurants, cruise ships, airlines' catering units, cloud kitchens, food brands' test kitchens.",
+ up:"Commis (junior cook), then chef de partie, then sous chef, then head chef or restaurant owner.",
+ fact:"NCHM JEE covers about 80 institutes with over 12,000 seats.",
+ sim:["sports-manager","product-designer","fashion-designer"],ln:[["NCHM JEE, NTA","https://exams.nta.ac.in/NCHM"],["National Council for Hotel Management","https://nchm.gov.in"]]},
+"corporate-lawyer":{ex:["CLAT","AILET (for NLU Delhi)"],col:["NLSIU, Bengaluru","NALSAR, Hyderabad","National Law University, Delhi","WBNUJS, Kolkata","Jindal Global Law School"],
+ wk:"Law firms, companies' in-house legal teams, banks, or independent practice.",
+ up:"Associate, then senior associate, then partner. In-house: legal counsel up to general counsel.",
+ sim:["patent-attorney","policy-analyst","investment-banker"],ln:[["Consortium of NLUs (CLAT)","https://consortiumofnlus.ac.in"],["Bar Council of India","http://www.barcouncilofindia.org"]]},
+"patent-attorney":{ex:["Patent Agent Examination"],col:["Any B.Sc or B.Tech","Rajiv Gandhi School of Intellectual Property Law, IIT Kharagpur (law degree for science graduates)"],
+ wk:"Intellectual property law firms, pharma and technology companies' patent teams, research institutes, the Patent Office.",
+ up:"Patent analyst, then registered patent agent, then patent attorney (with a law degree) or partner.",
+ sim:["corporate-lawyer","research-scientist","forensic-scientist"],ln:[["Intellectual Property India, the Patent Office","https://ipindia.gov.in"],["Google Patents","https://patents.google.com"]]},
+"policy-analyst":{ex:["CUET-UG","Entrance tests for public policy master's courses"],col:["Undergraduate: economics or political science at Delhi University or Ashoka University","Master's: TISS, JNU, Azim Premji University, NLSIU"],
+ wk:"Think tanks, MPs' offices, government advisory bodies, NGOs, consulting firms, international organisations.",
+ up:"Research associate, then analyst, then fellow or programme lead.",
+ sim:["economist","journalist","diplomat"],ln:[["PRS Legislative Research, plain-language bill summaries","https://prsindia.org"],["NITI Aayog","https://www.niti.gov.in"]]},
+"diplomat":{ex:["UPSC Civil Services Examination: prelims, mains and interview"],col:["Any degree qualifies","Training at LBSNAA, Mussoorie, then the Sushma Swaraj Institute of Foreign Service, Delhi"],
+ wk:"Indian embassies, high commissions and consulates abroad, and the Ministry of External Affairs in Delhi.",
+ up:"Third secretary, then second and first secretary, counsellor, minister, and ambassador or high commissioner.",
+ sim:["policy-analyst","translator","armed-forces-officer"],ln:[L.upsc,["Ministry of External Affairs","https://www.mea.gov.in"]]},
+"archaeologist":{ex:["CUET-UG for B.A.","University and ASI institute entrance tests"],col:["Deccan College, Pune","Maharaja Sayajirao University of Baroda","Banaras Hindu University","The Archaeological Survey of India's Institute of Archaeology"],
+ wk:"The Archaeological Survey of India, state archaeology departments, museums, universities, heritage consultancies.",
+ up:"Field assistant, then assistant archaeologist, then superintending archaeologist, curator or professor.",
+ sim:["wildlife-biologist","architect","translator"],ln:[["Archaeological Survey of India","https://asi.nic.in"],L.cuet]},
+"translator":{ex:["JLPT (Japanese)","Goethe-Zertifikat (German)","DELF and DALF (French)","DELE (Spanish)"],col:["Jawaharlal Nehru University, School of Language","English and Foreign Languages University, Hyderabad","Delhi University","Banaras Hindu University"],
+ wk:"Embassies, multinational companies, publishers, subtitling and localisation firms, courts, conferences, or freelance.",
+ up:"Junior translator, then specialist (legal, medical, technical or literary), then conference interpreter or agency owner.",
+ sim:["diplomat","sign-language-interpreter","journalist"],ln:[["JNU","https://www.jnu.ac.in"],["EFLU, Hyderabad","https://www.efluniversity.ac.in"],["JLPT, the Japanese test","https://www.jlpt.jp/e/"]]},
+"sign-language-interpreter":{ex:["Admission to the interpretation diploma after Class 12"],col:["Indian Sign Language Research and Training Centre, Delhi","Ali Yavar Jung National Institute of Speech and Hearing Disabilities, Mumbai","Other centres recognised by the Rehabilitation Council of India"],
+ wk:"Schools and colleges, hospitals, courts, TV news, government offices, conferences, video relay services.",
+ up:"Interpreter, then senior or specialist interpreter (legal, medical, media), then trainer of interpreters.",
+ sim:["audiologist","translator","clinical-psychologist"],ln:[["ISLRTC","https://islrtc.nic.in"],L.rci]},
+"armed-forces-officer":{ex:["NDA and NA Examination","SSB interview","Later routes: CDS and AFCAT"],col:["National Defence Academy, Khadakwasla","Then the Indian Military Academy, Indian Naval Academy or Air Force Academy"],
+ wk:"Army regiments and corps, naval ships and bases, Air Force squadrons and stations, across India.",
+ up:"Lieutenant (or the Navy and Air Force equivalent), then Captain, Major, Lieutenant Colonel and upward by selection.",
+ sim:["pilot","merchant-navy-officer","diplomat"],ln:[["Join Indian Army","https://joinindianarmy.nic.in"],["Join Indian Navy","https://www.joinindiannavy.gov.in"]]},
+"chartered-accountant":{ex:["CA Foundation","CA Intermediate","CA Final"],col:["No college admission is needed: you register directly with ICAI","Many students take a B.Com alongside, often through an open or distance university"],
+ wk:"Audit firms, finance teams in companies, tax practices, banks, or your own practice.",
+ up:"Articled assistant, then qualified CA, then manager, then partner in a firm or finance head (CFO) of a company.",
+ sim:["company-secretary","investment-banker","actuary"],ln:[]},
+"company-secretary":{ex:["CSEET","CS Executive","CS Professional"],col:["No college admission is needed: you register directly with ICSI","Many students take a B.Com or a law degree alongside"],
+ wk:"Listed companies, large private companies, CS and law firms, or your own practice.",
+ up:"Trainee, then company secretary, then head of compliance or legal for a company.",
+ fact:"ICSI says the UGC treats the CS qualification as equal to a postgraduate degree.",
+ sim:["chartered-accountant","corporate-lawyer","policy-analyst"],ln:[]},
+"civil-servant":{ex:["UPSC Civil Services Examination: prelims, mains and interview"],col:["Any university degree qualifies","Selected IAS officers train at LBSNAA, Mussoorie; IPS officers at the National Police Academy, Hyderabad"],
+ wk:"District administration, police, central ministries, tax departments and other central services across India.",
+ up:"Sub-divisional officer, then district collector or superintendent of police, then senior posts in state and central government.",
+ sim:["diplomat","policy-analyst","armed-forces-officer"],ln:[]},
+"social-worker":{ex:["CUET-UG, for BSW courses such as TISS","CUET-PG, for many MSW courses"],col:["Tata Institute of Social Sciences, Mumbai and Tuljapur","Delhi School of Social Work, University of Delhi","Department of Social Work, Jamia Millia Islamia"],
+ wk:"NGOs, hospitals, schools, CSR teams in companies, government welfare programmes and international organisations.",
+ up:"Field worker, then programme officer, then programme manager or head of an NGO.",
+ sim:["clinical-psychologist","policy-analyst","sign-language-interpreter"],ln:[L.cuet]}
+};
+const EXTRA={
+"ux-designer":{sk:"Understanding people, explaining your ideas clearly, and taking criticism of your work without getting upset.",stp:["In Class 11 and 12, redesign apps you use and write down why. That is the start of your portfolio.","Take UCEED or NID DAT for a B.Des, or join any degree and learn design alongside it.","Do internships and add real projects to your portfolio.","Apply for junior or intern designer roles with that portfolio."],dn:["Business decisions often change your designs in ways you disagree with.", "Tools change fast, including AI design tools, so you keep learning in your own time."]},
+"product-designer":{sk:"Sketching quickly, thinking in 3D, and understanding how things are made and what they cost.",stp:["Practise drawing objects from different angles.","Take NID DAT or UCEED for a B.Des in product or industrial design.","Build physical models and photograph them for your portfolio.","Intern at a design studio or a manufacturer."],dn:["A good idea often dies because it is too expensive to manufacture.","Many jobs are in industrial towns, not only in the big metros."]},
+"animator":{sk:"Patience, watching how things really move, and redoing the same shot after feedback.",stp:["Learn a free tool like Blender and finish small projects.","Choose a design or animation course, or keep learning online.","Make a showreel of one to two minutes with only your best work.","Apply to studios as a junior artist or intern."],dn:["Studio jobs are often contracts that end when the project ends.","Very long screen time, so eye strain and back pain are common."]},
+"fashion-designer":{sk:"Drawing, a strong sense of colour and fabric, and knowing what will actually sell.",stp:["Sketch outfits regularly and learn basic stitching.","Take the NIFT entrance exam or NID DAT for a B.Des.","Intern with brands or export houses during the course.","Start as an assistant designer, or in sampling or merchandising."],dn:["Work comes in rushes before each season's deadline.","Starting your own label needs money and business skills, not only design talent."]},
+"game-designer":{sk:"Logical thinking, playing games critically, and writing rules down so others can build them.",stp:["Make tiny games now with free tools like Godot or Unity.","Take a design or computer science degree, or a game design course.","Finish and publish a few small games online.","Apply to studios with your playable games."],dn:["Many studios have crunch periods of very long weeks before a launch.", "Games often get cancelled before release, so your work may never be seen."]},
+"filmmaker":{sk:"Storytelling, leading a team under pressure, and staying calm when things go wrong on set.",stp:["Make short films on your phone and show them to people.","Finish any degree. Film-related ones help but are not required.","Apply to film schools such as FTII or SRFTI after graduating, or start assisting on sets.","Build contacts and credits one project at a time."],dn:["Shooting days often run 12 hours or more.", "A finished film can be shelved for reasons outside your control."]},
+"journalist":{sk:"Curiosity, fast and accurate writing, and the confidence to call strangers and ask hard questions.",stp:["Write for your school magazine or start a small newsletter.","Take any degree. Journalism, political science or economics help.","Intern at newsrooms while you study.","Join as a trainee reporter or sub-editor, or do a postgraduate diploma first."],dn:["Newsrooms cut jobs often, so job security is lower than in many fields.","Covering crime, disasters or politics can be stressful and sometimes risky."]},
+"architect":{sk:"Drawing, picturing spaces in 3D, patience with detail, and explaining designs to clients.",stp:["Take Physics and Maths in Class 11 and 12, and practise freehand drawing.","Take NATA or JEE Main Paper 2.","Complete the 5-year B.Arch, including a practical training semester.","Register with the Council of Architecture to practise."],dn:["Clients and contractors often change plans late, which means redoing drawings.", "Work depends on the real-estate market, which rises and falls."]},
+"urban-planner":{sk:"Reading maps and data, understanding how people move around a city, and working with government offices.",stp:["Take Maths in Class 12.","Take JEE Main Paper 2B for a B.Plan, or another degree followed by a master's in planning.","Learn mapping software (GIS) during the course.","Join a planning authority, a consultancy or a research group."],dn:["Projects take years, so you rarely see your plan built quickly.", "Most work is reports, data and meetings, not drawing new cities."]},
+"pilot":{sk:"Calm decisions under pressure, physics and maths for navigation, and following procedures exactly every time.",stp:["Get a Class 2 and then a Class 1 medical before spending any money on training.","Train at a flying school for the Commercial Pilot Licence and pass the DGCA papers.","Get a type rating on an airline's aircraft, or get into an airline cadet programme.","Clear airline selection tests and interviews."],dn:["Schedules change week to week, including nights, weekends and festivals.", "A health problem later in life can stop you flying, so many pilots buy licence-loss insurance."],dsrc:[["Who can train as a pilot: DGCA proposal, Business Standard","https://www.business-standard.com/india-news/dgca-pilot-training-arts-commerce-students-eligibility-125052700977_1.html"]]},
+"air-traffic-controller":{sk:"Concentration for long stretches, quick mental maths and clear spoken English under pressure.",stp:["Take PCM in Class 12.","Complete a B.Sc with Physics and Maths, or a B.Tech.","Clear the Airports Authority of India exam for Junior Executive (Air Traffic Control).","Complete training and licensing at an AAI training centre."],dn:["You can only apply when the AAI advertises posts, which does not happen on a fixed yearly date.", "Mistakes can have serious consequences, and carrying that responsibility is stressful."]},
+"merchant-navy-officer":{sk:"Fitness, teamwork in a small crew, and coping with long periods away from home.",stp:["Take PCM in Class 12 with strong English.","Clear IMU-CET or a sponsoring shipping company's test.","Complete B.Sc Nautical Science or B.Tech Marine Engineering at an institute approved by the Directorate General of Shipping.","Sail as a cadet, then clear licence exams to become an officer."],dn:["Some private institutes promise jobs that never appear, so check approval with the Directorate General of Shipping first.","Ships can be dangerous workplaces, and medical help is far away."]},
+"astrophysicist":{sk:"Strong maths and physics, programming, and patience with problems that take years.",stp:["Take PCM and go after the hardest physics problems you can find.","Join a BS-MS at an IISER, IISc or IIST, or a B.Sc in Physics.","Do summer research projects at institutes while you study.","Clear JEST or a similar exam and join a PhD programme."],dn:["Most of the work is coding and data analysis, not looking through telescopes.","Postdoctoral jobs often mean moving city or country every two to three years."]},
+"data-scientist":{sk:"Statistics, programming in Python or SQL, and explaining numbers to people who do not like numbers.",stp:["Take Maths in Class 12.","Take a degree in statistics, maths, computer science, economics or engineering.","Learn Python and SQL and do projects with public datasets.","Apply for analyst roles, then move into data science."],dn:["Job titles are confusing: many jobs called data scientist are mostly reporting work.", "You are expected to learn new tools in your own time."]},
+"cybersecurity-analyst":{sk:"Curiosity about how systems break, networking basics, and strict honesty, because you handle secrets.",stp:["Learn basic programming and how networks work.","Take BCA, B.Sc Computer Science or B.Tech.","Practise on legal labs such as TryHackMe and enter security competitions.","Add industry certificates and apply for security analyst roles."],dn:["Breaking into systems without permission is a crime, even 'just to test', so practise only on legal labs.", "Attackers keep changing their tricks, so you never stop learning."]},
+"forensic-scientist":{sk:"Careful lab work, precise report writing, and staying neutral when a case is upsetting.",stp:["Take PCM or PCB with strong Chemistry.","Take CUET-UG for NFSU, or a B.Sc in a science subject.","Complete an M.Sc in forensic science.","Clear state or central exams for forensic lab posts, or join a private lab."],dn:["Your reports can be challenged in court, so every step must be recorded perfectly.", "Some cases involve disturbing evidence."]},
+"wildlife-biologist":{sk:"Fitness for fieldwork, patience, statistics, and writing research reports.",stp:["Take PCB and spend time outdoors watching wildlife.","Complete a B.Sc in zoology or life sciences.","Volunteer on field surveys or with conservation NGOs.","Get into a wildlife M.Sc, then research projects or a PhD."],dn:["Funding for research projects can end suddenly.", "Conservation work can bring you into conflict with local interests."]},
+"genetic-counsellor":{sk:"Explaining science in plain words, listening, and staying calm with families getting bad news.",stp:["Take PCB.","Complete a B.Sc in life sciences, genetics or biotechnology.","Complete a master's in genetic counselling or human genetics.","Train in a hospital genetics clinic."],dn:["Giving difficult news regularly is emotionally heavy."]},
+"physiotherapist":{sk:"Knowing the human body well, physical stamina, and keeping patients motivated through slow recoveries.",stp:["Take PCB in Class 11 and 12.","Get admission to a Bachelor of Physiotherapy. The admission rules are changing, so check the rules for your year.","Complete the internship.","Do a master's or a sports course if you want to work with athletes."],dn:["The work is physical: you stand, lift and move patients for much of the day.", "Admission rules for physiotherapy are changing, so check them for your year."],dsrc:[["NEET rule for physiotherapy deferred, Medical Dialogues","https://medicaldialogues.in/news/education/medical-admissions/neet-not-mandatory-for-physiotherapy-occupational-therapy-admissions-this-year-requirement-deferred-to-2027-28-165924"]]},
+"veterinarian":{sk:"Biology, physical stamina, and calm handling of animals and worried owners.",stp:["Take PCB.","Clear NEET-UG.","Complete the B.V.Sc & A.H. degree, including the internship.","Register with your state veterinary council and start practice or a government job."],dn:["Bites, kicks and infections are real risks.", "Some owners cannot afford treatment, which is hard to watch."]},
+"audiologist":{sk:"Patience, clear communication, and enjoying slow, steady progress with patients.",stp:["Take Science in Class 12.","Clear the entrance test for a Bachelor in Audiology and Speech-Language Pathology.","Complete the internship.","Register with the Rehabilitation Council of India."],dn:["Building a private practice in a smaller town takes time.", "Hearing aids are costly, so some patients cannot afford what they need."]},
+"research-scientist":{sk:"Curiosity, patience with failed experiments, and clear scientific writing.",stp:["Take Science with at least three of Physics, Chemistry, Maths and Biology.","Clear the IISER Aptitude Test, NEST or another science entrance, or join a strong B.Sc.","Do summer research internships while you study.","Join a PhD programme after your master's."],dn:["Your work can depend on grants that may not be renewed.", "Permanent research jobs are far fewer than PhD graduates."]},
+"clinical-psychologist":{sk:"Deep listening, patience, and keeping your own feelings separate from a client's problems.",stp:["Take any stream. Psychology in Class 11 and 12 helps.","Complete a 4-year honours degree in psychology.","Get into an RCI-recognised master's in clinical psychology.","Register with the Rehabilitation Council of India before you practise as a clinical psychologist."],dn:["Seats in RCI-recognised programmes are few and competitive.","Hearing about trauma regularly can affect your own mental health, so supervision matters."],dsrc:[["Rehabilitation Council of India","https://rehabcouncil.nic.in"]]},
+"actuary":{sk:"Maths and statistics, spreadsheets and some coding, and the patience to study for exams for years.",stp:["Take Maths in Class 12 if you can.","Clear ACET.","Clear the Institute of Actuaries of India papers alongside a degree or a job.","Join an insurer or a consultancy as a trainee."],dn:["Only certain employers hire actuaries, mostly insurers and consultancies.", "Most of the work is desk-based modelling."]},
+"economist":{sk:"Maths and statistics, reading a lot, and writing clear arguments backed by data.",stp:["Take Maths in Class 12.","Do B.A. (Hons) Economics or a similar degree through CUET or a university's own test.","Do a master's at a strong economics school.","Join research, banking or policy roles, or the Indian Economic Service."],dn:["Most economist jobs are in a few big cities.", "Forecasts are often wrong, and you have to be comfortable with that."]},
+"investment-banker":{sk:"Financial modelling in spreadsheets, accuracy under deadlines, and confident talk with clients.",stp:["Take Commerce or Science and keep strong marks.","Get into a strong commerce, economics or engineering college.","Do finance internships and learn modelling.","Join as an analyst, or do an MBA or the CFA exams first."],dn:["Job security depends on the market. When deals dry up, teams shrink.", "There is little time for life outside work in the early years."]},
+"product-manager":{sk:"Clear writing, understanding users, basic data skills, and getting a team to agree.",stp:["Take any stream.","Get a degree in engineering, design, business or economics.","Work a few years as an engineer, designer or analyst, or do an MBA.","Move into an associate product manager role."],dn:["Your calendar fills with meetings, leaving little time for deep work.", "You are judged on numbers like sign-ups or sales, which can feel stressful."]},
+"sports-manager":{sk:"Organising events, negotiating, and knowing at least one sport deeply.",stp:["Take any stream and organise school or local sports events.","Do a BBA, or any degree followed by a sports management course.","Intern with leagues, clubs or sports agencies.","Join as an executive in operations, marketing or athlete management."],dn:["Jobs cluster around the big leagues and a few cities.", "Event work means weekends, travel and late nights."]},
+"chef":{sk:"Speed, consistency, stamina, and staying calm in a hot, loud kitchen.",stp:["Cook at home and learn basic knife skills.","Take NCHM JEE for an Institute of Hotel Management, or a culinary diploma.","Do your industrial training in a hotel kitchen.","Start as a commis (junior cook) and work up through the kitchen ranks."],dn:["Kitchen culture can be harsh, especially for juniors.", "Burns and cuts are part of kitchen life."]},
+"corporate-lawyer":{sk:"Reading long documents carefully, precise writing, and calm negotiation.",stp:["Take any stream. Practise English and reasoning.","Clear CLAT or AILET for a National Law University, or another law entrance.","Intern at law firms during the 5-year course.","Enrol with a State Bar Council and join a firm or a company."],dn:["Juniors spend years on research and paperwork before handling big deals.", "Clients expect quick replies, including late at night."]},
+"patent-attorney":{sk:"Understanding technical inventions quickly and writing very precise English.",stp:["Take PCM or PCB.","Complete a science or engineering degree.","Clear the Patent Agent Examination.","Add a law degree if you want to argue cases in court."],dn:["Patent office deadlines are strict and cannot be missed.", "You keep learning new areas of technology."]},
+"policy-analyst":{sk:"Research, data analysis, clear writing, and knowing how government works.",stp:["Take any stream and follow the news closely.","Take a degree in economics, political science, law or a related subject.","Intern at think tanks, MPs' offices or NGOs.","Do a master's in public policy, or join as a research associate."],dn:["Think tanks usually pay less than private companies.", "Much of the work is reading and writing; field time only comes if you seek it."]},
+"diplomat":{sk:"Languages, negotiation, report writing, and representing India even when you personally disagree.",stp:["Take any stream and read about world affairs.","Complete any bachelor's degree.","Clear the UPSC Civil Services prelims, mains and interview with a rank high enough for the IFS.","Train, learn a foreign language, and start your first posting."],dn:["Some postings are in difficult or unsafe countries.", "Your family moves with you every few years."]},
+"archaeologist":{sk:"Patience, careful recording, history knowledge, and fitness for outdoor digs.",stp:["Take any stream. History helps.","Do a B.A. in history or archaeology.","Do an M.A. in archaeology and join excavation seasons.","Clear exams for ASI or state posts, or move into museums or research."],dn:["Excavation seasons are short, so much of the year goes into writing reports.", "Funding for digs depends on government and university budgets."]},
+"translator":{sk:"Excellent command of two languages, wide general knowledge, and meeting deadlines.",stp:["Pick a language you will stick with and start now.","Do a B.A. in that language, or study it alongside any degree.","Clear the official proficiency levels for that language.","Start with freelance or agency work, then specialise in legal, medical or technical text."],dn:["Rates on big online freelance platforms can be very low.", "Freelance income can swing a lot from month to month."]},
+"sign-language-interpreter":{sk:"Fluency in Indian Sign Language, quick thinking, and respect for Deaf culture.",stp:["Start learning Indian Sign Language from ISLRTC's free videos.","Spend time with Deaf people to become fluent.","Complete a recognised diploma in Indian Sign Language interpretation.","Work with schools, hospitals, courts or media, often freelance."],dn:["Many organisations do not budget for interpreters, so you often have to explain why one is needed.", "Interpreting for long sessions is mentally and physically tiring."]},
+"armed-forces-officer":{sk:"Fitness, leadership, discipline, and staying calm under pressure.",stp:["Take PCM if you want the Navy or Air Force. Any stream works for the Army.","Clear the UPSC NDA exam.","Clear the SSB interview and the medical tests.","Train at the National Defence Academy, then at your service's academy."],dn:["You may be away from family for long periods.", "Strict rules shape daily life, especially during training."]},
+"chartered-accountant":{sk:"Accuracy with numbers, patience for long exam preparation, and explaining money matters to clients.",stp:["Register with ICAI after Class 12. You can register provisionally after Class 10.","Clear CA Foundation.","Clear both groups of CA Intermediate.","Complete two years of articleship (paid practical training) and clear CA Final."],dn:["Most students do a degree alongside CA, so those years are very busy.", "Audit and tax seasons mean long, intense weeks."]},
+"company-secretary":{sk:"Reading laws carefully, organised record-keeping, and clear formal writing.",stp:["Clear CSEET after or during Class 12.","Clear CS Executive.","Clear CS Professional and complete the practical training.","Become a member of ICSI and join a company or a CS firm."],dn:["Growth can be slow at small firms.","The work is repetitive around filing deadlines."]},
+"civil-servant":{sk:"Wide general knowledge, clear writing, decision making, and dealing with the public patiently.",stp:["Take any stream and build a habit of reading the newspaper.","Finish any bachelor's degree.","Clear UPSC prelims, then mains, then the interview.","Train at your service's academy, then start in the field."],dn:["The job can be stressful, with public pressure and very long hours during floods, elections and other crises.", "Transfers and political pressure are part of the job."]},
+"social-worker":{sk:"Listening, patience, speaking the local language, and keeping your own boundaries.",stp:["Take any stream and volunteer with an NGO.","Do a BSW, or any bachelor's degree.","Do an MSW with fieldwork placements.","Join an NGO, hospital, school or CSR team."],dn:["Situations like abuse or extreme poverty can be very hard to see.","Funding for NGO projects can run out, ending jobs."]}
+};
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})};
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fine=window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches;
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var byId={};CAREERS.forEach(function(c){byId[c.id]=c;var m=MORE[c.id]||{},x=EXTRA[c.id]||{};for(var k in m)c[k]=m[k];for(var j in x)c[j]=x[j];c.stp=c.stp||[];c.dn=c.dn||[];c.home=c.home||[];c.ex=c.ex||[];c.col=c.col||[];c.sim=c.sim||[];c.ln=c.ln||[]});
+var STREAMS=["All","PCM","PCB","Commerce","Arts"];
+var CATS=[["all","Everything"],["make","Design and media"],["lab","Science and health"],["num","Numbers and code"],["move","Fly, sail, serve"],["build","Buildings and cities"],["biz","Business and food"],["ppl","People, law, languages"]];
+var BAND=["","Low","Medium","High","Very high"];
+var TABS=[["job","The job"],["in","Get in"],["money","Money"],["real","Downsides"],["try","Try it"],["links","Links"]];
+var st={stream:"All",cat:"all",q:"",sort:"az",fav:false,match:null,care:false};
+var saved=store.get("skc-stream");if(STREAMS.indexOf(saved)>-1)st.stream=saved;
+var favs={};try{(JSON.parse(store.get("skc-short")||"[]")||[]).forEach(function(id){if(byId[id])favs[id]=1})}catch(e){}
+var shown=[];
 
-// signpost arrows
-const signs=[["Doctor",true,"r"],["Engineer",true,"l"],["UX designer",false,"r"],["Actuary",false,"l"],["Forensic scientist",false,"r"],["???",false,"l"]];
-const cols=["#fff","#ffd60a","#d6246e","#24150a"];
-$("signs").innerHTML=signs.map(([t,old,dir],i)=>{
- const y=70+i*58,w=Math.min(270,Math.max(150,t.length*13+40)),h=44;
- const x=dir==="r"?300:300-w;
- const pts=dir==="r"?`${x},${y} ${x+w-22},${y} ${x+w},${y+h/2} ${x+w-22},${y+h} ${x},${y+h}`:`${x+22},${y} ${x+w},${y} ${x+w},${y+h} ${x+22},${y+h} ${x},${y+h/2}`;
- const c=old?"#e9c9ad":cols[i%4],tc=old?"#8a6a52":(c==="#fff"||c==="#ffd60a"?"#24150a":"#fff");
- const strike=old?`<line x1="${x+18}" y1="${y+h/2}" x2="${x+w-18}" y2="${y+h/2}" stroke="#8a6a52" stroke-width="3"/>`:"";
- return `<polygon points="${pts}" fill="${c}"/><text x="${x+w/2}" y="${y+29}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="${tc}">${esc(t)}</text>${strike}`;
-}).join("");
+$("n1").textContent=CAREERS.length;$("n3").textContent=CAREERS.length;
+$("n2").textContent=CAREERS.filter(function(c){return c.ck}).length;
 
-function renderChips(){
- $("chips").innerHTML=streams.map(s=>`<button class="chip" data-s="${s}" aria-pressed="${s===pick}">${s==="All"?"All streams":s}</button>`).join("");
+function tagText(c){return c.st==="any"?(c.m?"Any stream, with Maths":"Any stream"):"Needs "+c.need}
+function tagHtml(c){return '<span class="tag '+(c.st==="any"?"any":"need")+'">'+esc(tagText(c))+"</span>"}
+function rupees(n,label){var h='<b class="rs" role="img" aria-label="'+label+": "+BAND[n]+'">';for(var i=1;i<=4;i++)h+='<i'+(i<=n?' class="on"':"")+">₹</i>";return h+"</b>"}
+function isOpen(c,s){return s==="All"||c.st==="any"||c.st.indexOf(s)>-1}
+var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>';
+
+function cardHtml(c,why){
+ var on=!!favs[c.id];
+ return '<li class="card" data-card="'+c.id+'" style="view-transition-name:c-'+c.id+'">'+
+  '<button class="star" type="button" data-star="'+c.id+'" aria-pressed="'+on+'" aria-label="'+(on?"Remove "+esc(c.n)+" from saved":"Save "+esc(c.n))+'">'+STAR+"</button>"+
+  '<a class="hit" href="#'+c.id+'" data-id="'+c.id+'">'+tagHtml(c)+"<h3>"+esc(c.n)+"</h3><p>"+esc(c.line)+"</p>"+(why?'<p class="why">'+esc(why)+"</p>":"")+'<p class="ivl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>'+(c.iv==="next"?"Interview coming next":"Interview coming soon")+"</p>"+
+  '<div class="facts"><div><span>Study</span><b>'+c.yrs+" yrs</b></div><div><span>Cost</span>"+rupees(c.cb,"Cost")+"</div><div><span>Start pay</span>"+rupees(c.pb,"Starting pay")+"</div></div></a></li>";
 }
-function list(){
- const q=query.trim().toLowerCase();
- return careers.filter(c=>(pick==="All"||c.streams.includes(pick))&&(!q||(c.name+" "+c.line+" "+c.tags).toLowerCase().includes(q)));
+var SINFO={
+ PCM:{t:"What PCM opens for you",p:["PCM keeps the most doors open. You can do every career on this site except the ones that need Biology, such as vet and physiotherapy.","Your main exams are JEE Main for engineering and planning, NATA for architecture, the IISER Aptitude Test for science research, NDA for the armed forces, and IMU-CET for the merchant navy.","Every career listed under Commerce and Arts is still open to you too."],l:[["JEE Main, NTA","https://jeemain.nta.nic.in"],["NATA","https://www.nata.in"],["IISER admissions","https://www.iiseradmission.in"]]},
+ PCB:{t:"What PCB opens for you",p:["PCB is the route to health and life-science careers: vet, physiotherapy, audiology, genetic counselling, wildlife and forensic science.","Your main exams are NEET-UG for veterinary science, CUET-UG for many science degrees and NFSU, and the IISER Aptitude Test for research.","Careers that need Physics and Maths, like pilot, architect and merchant navy, are not open without Maths. Every Commerce and Arts career is still open to you."],l:[["NEET-UG, NTA","https://neet.nta.nic.in"],["CUET-UG, NTA","https://cuet.nta.nic.in"],["IISER admissions","https://www.iiseradmission.in"]]},
+ Commerce:{t:"What Commerce opens for you",p:["Accountancy and Business Studies lead straight into chartered accountancy (CA) and company secretaryship (CS). You start both right after Class 12 by registering with the institute and clearing its exams. No college admission is needed.","IIM Indore and IIM Rohtak run five-year management programmes that you can join straight after Class 12 through IPMAT, open to every stream.","If you have Maths in Class 12, actuary, data science and economics honours open up too."],l:[["ICAI, for CA","https://www.icai.org"],["ICSI, for CS","https://www.icsi.edu"],["IIM Indore IPM","https://www.iimidr.ac.in"]]},
+ Arts:{t:"What Arts opens for you",p:["History, Political Science, Psychology and languages feed straight into law (through CLAT), the civil services, journalism, social work and psychology.","Design, fashion and film schools take every stream. UCEED, NID DAT and the NIFT exam test creativity and aptitude, not school subjects.","The UPSC Civil Services exam needs only a degree in any subject, so Arts students can enter the IAS, IPS and IFS."],l:[["CLAT, Consortium of NLUs","https://consortiumofnlus.ac.in"],["UPSC","https://upsc.gov.in"],["CUET-UG, NTA","https://cuet.nta.nic.in"]]}
+};
+function streamBox(s){var i=SINFO[s];return '<section class="sbox"><h3>'+esc(i.t)+"</h3>"+i.p.map(function(x){return "<p>"+esc(x)+"</p>"}).join("")+'<p class="slinks">Official sites: '+i.l.map(function(l){return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+"</a>"}).join("")+"</p></section>"}
+function sorter(a,b){
+ if(st.sort==="cost")return a.cb-b.cb||a.n.localeCompare(b.n);
+ if(st.sort==="pay")return b.pb-a.pb||a.n.localeCompare(b.n);
+ if(st.sort==="yrs")return a.yrs-b.yrs||a.n.localeCompare(b.n);
+ return a.n.localeCompare(b.n);
 }
-function renderGrid(){
- const l=list();
- $("grid").innerHTML=l.map(c=>`<button class="card" data-id="${c.id}">
-  <span class="badge ${c.status==="live"?"live":""}">${c.status==="live"?"Interview out":"Interview coming"}</span>
-  <h3>${esc(c.name)}</h3><p>${esc(c.line)}</p>
-  <span class="tags">${c.streams.map(s=>`<span class="tag">${s}</span>`).join("")}</span></button>`).join("");
- $("empty").hidden=l.length>0;
- $("count").textContent=`${l.length} career${l.length===1?"":"s"}${pick==="All"?"":" open to "+pick+" students"}. More every week.`;
+function draw(){
+ var s=st.stream,q=st.q.trim().toLowerCase();
+ var openList=CAREERS.filter(function(c){return isOpen(c,s)});
+ var items=openList.filter(function(c){
+  if(st.cat!=="all"&&c.c!==st.cat)return false;
+  if(st.fav&&!favs[c.id])return false;
+  if(q&&(c.n+" "+c.line+" "+c.subj+" "+tagText(c)+" "+c.nl+" "+c.ex.join(" ")+" "+c.col.join(" ")).toLowerCase().indexOf(q)<0)return false;
+  return true;
+ }).sort(sorter);
+ var groups=[],mh="",mlist=[];
+ if(st.match&&!q&&st.cat==="all"&&!st.fav){
+  var ms=st.match.filter(function(m){return byId[m.id]&&isOpen(byId[m.id],s)});
+  if(ms.length){
+   var inM={};ms.forEach(function(m){inM[m.id]=1;mlist.push(byId[m.id])});
+   items=items.filter(function(c){return !inM[c.id]});
+   mh='<section class="grp match"><h3>Your matches</h3><p>These fit your answers best. Treat them as ideas to look into, not a final answer. They disappear when you close the page.</p>'+(st.care?'<div class="care"><p>If things feel heavy right now, you can call Tele-MANAS on 14416. It is free and open all day, every day. Choosing a career can wait.</p></div>':"")+'<ul class="grid">'+ms.map(function(m){return cardHtml(byId[m.id],m.why)}).join("")+'</ul><div class="mact"><button type="button" data-quiz>Take the quiz again</button><button type="button" id="mclear">Remove my matches</button></div></section>';
+  }
+ }
+ if(s==="All")groups=[[mlist.length?"All other careers":"",items]];
+ else{
+  var g1=items.filter(function(c){return c.st!=="any"});
+  var g0=items.filter(function(c){return c.st==="any"&&c.home.indexOf(s)>-1});
+  var g2=items.filter(function(c){return c.st==="any"&&c.home.indexOf(s)<0&&c.fit.indexOf(s)>-1});
+  var g3=items.filter(function(c){return c.st==="any"&&c.home.indexOf(s)<0&&c.fit.indexOf(s)<0});
+  if(g1.length)groups.push(["Only for Science students",g1]);
+  if(g0.length)groups.push(["Built on "+s+" subjects",g0]);
+  if(g2.length)groups.push(["Good picks for "+s+" students",g2]);
+  if(g3.length)groups.push(["Open to students of every stream",g3]);
+ }
+ shown=mlist.slice();groups.forEach(function(g){shown=shown.concat(g[1])});
+ var h=(SINFO[s]&&!q&&st.cat==="all"&&!st.fav)?streamBox(s):"";h+=mh;
+ groups.forEach(function(g){h+='<section class="grp">'+(g[0]?"<h3>"+esc(g[0])+"</h3>":"")+'<ul class="grid">'+g[1].map(function(c){return cardHtml(c)}).join("")+"</ul></section>"});
+ if(!items.length&&!mlist.length){
+  h='<div class="empty"><p>'+(st.fav&&!Object.keys(favs).length?"Nothing saved yet. Tap the star on a career to save it.":"No career matches that. Try another word, or clear the filters.")+'</p><button type="button" id="clear">Clear filters</button></div>';
+ }
+ $("list").innerHTML=h;
+ var total=CAREERS.length,msg;
+ if(s==="All")msg="Showing "+(items.length+mlist.length)+" of "+total+" careers. Tap your stream in the bar above to see only the ones you can do.";
+ else{
+  var maths=s==="PCM"?0:openList.filter(function(c){return c.m}).length;
+  msg=s+" students can do "+openList.length+" of the "+total+" careers on this site."+(maths?" "+maths+" of them need Maths in Class 12.":"")+(total-openList.length?" The other "+(total-openList.length)+" are hidden because they need different subjects.":"");
+  if(items.length+mlist.length!==openList.length)msg+=" Your filters leave "+(items.length+mlist.length)+".";
+ }
+ $("sum").textContent=msg;
+ $("favn").textContent="Saved ("+Object.keys(favs).length+")";
+ $("favb").setAttribute("aria-pressed",st.fav);
+ [].forEach.call($("seg").children,function(b){b.setAttribute("aria-pressed",b.dataset.s===s)});
+ [].forEach.call($("cats").children,function(b){b.setAttribute("aria-pressed",b.dataset.c===st.cat)});
 }
-function val(v){return v?esc(v):`<span class="pending">${PENDING}</span>`}
-function rows(list){return `<dl>${list.map(([k,v])=>`<div class="row"><dt>${k}</dt><dd>${val(v)}</dd></div>`).join("")}</dl>`}
-const TABS=[["job","The job"],["in","How to get in"],["money","Money"],["try","Try it"]];
-let last=null;
-function openCard(id){
- const c=careers.find(x=>x.id===id);if(!c){closeCard();return}
- if($("ov").hidden)last=document.activeElement;
- const panes={
-  job:`<h3>What the job is</h3>`+rows([["A normal day",c.day],["Open to",c.streams.join(", ")]]),
-  in:`<h3>How to get in</h3>`+rows([["The usual route",c.route],["Subjects that matter",c.subjects]]),
-  money:`<h3>Money</h3>`+rows([["Rough cost of study",c.cost],["Starting pay",c.pay]]),
-  try:`<h3>Try it this week</h3>`+rows([["Your mini task",c.tryit]])
- };
- $("panel").innerHTML=`<button class="close" id="x" aria-label="Close">×</button>
-  <span class="badge ${c.status==="live"?"live":""}">${c.status==="live"?"Interview out":"Interview coming"}</span>
-  <h2 id="dt">${esc(c.name)}</h2><p class="lead">${esc(c.line)}</p>
-  <div class="tabs" role="tablist" aria-label="Sections">${TABS.map(([k,t],i)=>`<button class="tab" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${t}</button>`).join("")}</div>
-  ${TABS.map(([k],i)=>`<section class="pane ${k==="try"?"try":""}" role="tabpanel" id="p-${k}" aria-labelledby="t-${k}" ${i?"hidden":""}>${panes[k]}</section>`).join("")}
-  <p class="watch"><a class="cta" href="${IG}">${c.status==="live"?"Watch the interview":"Follow for the interview"}</a></p>`;
- const ov=$("ov");ov.hidden=false;requestAnimationFrame(()=>ov.classList.add("open"));$("x").focus();
+function redraw(smooth){
+ if(smooth&&!reduced&&fine&&document.startViewTransition){try{var vt=document.startViewTransition(draw),no=function(){};if(vt.ready)vt.ready.catch(no);if(vt.finished)vt.finished.catch(no);if(vt.updateCallbackDone)vt.updateCallbackDone.catch(no);return}catch(e){}}
+ draw();
 }
-function showTab(k){
- TABS.forEach(([t])=>{const on=t===k;$("t-"+t).setAttribute("aria-selected",on);$("t-"+t).tabIndex=on?0:-1;$("p-"+t).hidden=!on});
- $("t-"+k).focus();
+
+$("seg").innerHTML=STREAMS.map(function(s){return '<button type="button" data-s="'+s+'"'+(s==="All"?' aria-label="All streams"':"")+">"+s+"</button>"}).join("");
+$("cats").innerHTML=CATS.map(function(c){return '<button type="button" data-c="'+c[0]+'">'+c[1]+"</button>"}).join("");
+$("seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.stream=b.dataset.s;store.set("skc-stream",st.stream);redraw(true)});
+$("cats").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.cat=b.dataset.c;redraw(true)});
+$("q").addEventListener("input",function(e){st.q=e.target.value.slice(0,60);redraw(false)});
+$("sort").addEventListener("change",function(e){st.sort=e.target.value;redraw(true)});
+$("favb").addEventListener("click",function(){st.fav=!st.fav;redraw(true)});
+function saveFavs(){store.set("skc-short",JSON.stringify(Object.keys(favs)))}
+function toggleFav(id){if(favs[id])delete favs[id];else favs[id]=1;saveFavs()}
+$("list").addEventListener("click",function(e){
+ var s=e.target.closest("[data-star]");
+ if(s){toggleFav(s.dataset.star);if(st.fav)redraw(true);else{var on=!!favs[s.dataset.star],c=byId[s.dataset.star];s.setAttribute("aria-pressed",on);s.setAttribute("aria-label",on?"Remove "+c.n+" from saved":"Save "+c.n);$("favn").textContent="Saved ("+Object.keys(favs).length+")"}return}
+ if(e.target.id==="mclear"){st.match=null;st.care=false;redraw(true);return}
+ if(e.target.id==="clear"){st.cat="all";st.q="";st.fav=false;$("q").value="";redraw(true)}
+});
+
+/* card tilt, mouse only */
+if(fine&&!reduced){
+ var cur=null;
+ var untilt=function(){if(cur){cur.style.removeProperty("--rx");cur.style.removeProperty("--ry");cur.style.removeProperty("--gx");cur.classList.remove("tilt-on");cur=null}};
+ $("list").addEventListener("pointermove",function(e){
+  var c=e.target.closest(".card");
+  if(c!==cur)untilt();
+  if(!c)return;
+  var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.setProperty("--ry",(x*8).toFixed(2));c.style.setProperty("--rx",(-y*8).toFixed(2));c.style.setProperty("--gx",(x*60).toFixed(1));c.classList.add("tilt-on");cur=c;
+ });
+ $("list").addEventListener("pointerleave",untilt);
 }
+
+/* detail sheet */
+var dlg=$("dlg"),tok=0,curCard=null,curTab="job";
+function meter(n){var h='<div class="meter" aria-hidden="true">';for(var i=1;i<=4;i++)h+="<i"+(i<=n?' class="on"':"")+"></i>";return h+"</div>"}
+var JOBH=["coa.gov.in","vci.dahd.gov.in","barcouncilofindia.org","ipindia.gov.in","dgshipping.gov.in","dgca.gov.in","itpi.org.in","cfainstitute.org","nism.ac.in","cert-in.org.in","ncahp.abdm.gov.in","aai.aero","asi.nic.in","mea.gov.in","rbi.org.in","niti.gov.in","sportsauthorityofindia.nic.in","nchm.gov.in"];
+var TRYH=["blender.org","godotengine.org","learn.unity.com","kaggle.com","tryhackme.com","ebird.org","lawsofux.com","patents.google.com","prsindia.org","medlineplus.gov","svpg.com","jlpt.jp"];
+function hostOf(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}}
+function linksFor(c,area){var seen={};return (c.src||[]).concat(c.ln).filter(function(s){if(seen[s[1]])return false;seen[s[1]]=1;var h=hostOf(s[1]),a=JOBH.indexOf(h)>-1?"job":TRYH.indexOf(h)>-1?"try":"in";return a===area})}
+function linkBlock(title,list){return list.length?'<div class="tl"><h3>'+esc(title)+'</h3><ul>'+list.map(function(s){return '<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+"</a></li>"}).join("")+"</ul></div>":""}
+function tabHtml(c,k){
+ var li=function(a){return '<ul class="pl">'+a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"};
+ if(k==="job")return "<h3>A normal day</h3><p>"+esc(c.day)+"</p>"+(c.sk?"<h3>What you need to be good at</h3><p>"+esc(c.sk)+"</p>":"")+"<h3>Subjects that matter</h3><p>"+esc(c.subj)+"</p>"+(c.wk?"<h3>Where you would work</h3><p>"+esc(c.wk)+"</p>":"")+(c.up?"<h3>How the career grows</h3><p>"+esc(c.up)+"</p>":"")+linkBlock("Read about the profession",linksFor(c,"job"));
+ if(k==="links"){
+  var seen={},all=(c.src||[]).concat(c.ln).filter(function(s){if(seen[s[1]])return false;seen[s[1]]=1;return true});
+  var host=function(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+  var out="<h3>Read more</h3>"+(all.length?'<ul class="src">'+all.map(function(s){return '<li><a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+"</a><small>"+esc(host(s[1]))+"</small></li>"}).join("")+"</ul>":"<p>No links yet for this one.</p>");
+  if(c.sim.length)out+='<h3>Similar careers on this site</h3><div class="sim">'+c.sim.filter(function(id){return byId[id]}).map(function(id){return '<a href="#'+id+'" data-next="'+id+'">'+esc(byId[id].n)+"</a>"}).join("")+"</div>";
+  return out+'<p class="note">Links open official or well-known sites in a new tab. Exam sites move around, so if one is dead, search its name.</p>';
+ }
+ if(k==="in"){
+  var h='<div class="box"><h3>Which stream?</h3><p>'+esc(c.nl)+"</p></div>"+(c.stp.length?'<h3>Step by step</h3><ol class="stp">'+c.stp.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>":"<h3>The route</h3><p>"+esc(c.route)+"</p>")+"<h3>Time after Class 12</h3><p>About "+c.yrs+" years of study or training before you are qualified.</p>";
+  if(c.ex.length)h+="<h3>Exams to know</h3>"+li(c.ex);
+  if(c.col.length)h+="<h3>Where people study</h3>"+li(c.col)+'<p class="note" style="margin-top:6px">Examples, not a ranking.</p>';
+  if(c.fact)h+='<div class="box" style="margin-top:16px"><h3>Number to know</h3><p>'+esc(c.fact)+"</p></div>";
+  h+=linkBlock("Official sites for getting in",linksFor(c,"in"));
+  h+='<p class="note">'+(c.ck?"Entry rules compared with official sources in December 2026. Rules change, so confirm before you apply.":"A general guide, not yet checked line by line. Confirm on the official site before you decide.")+"</p>";
+  return h;
+ }
+ if(k==="money")return "<h3>Cost to qualify: "+BAND[c.cb]+"</h3>"+meter(c.cb)+"<p>"+esc(c.cost)+"</p><h3>Starting pay: "+BAND[c.pb]+"</h3>"+meter(c.pb)+"<p>"+esc(c.pay)+'</p><p class="note">The bars compare careers on this site with each other. Figures are rough ranges and vary a lot by college, city and employer.</p>';
+ if(k==="real")return '<div class="box"><h3>What people do not tell you</h3><p>'+esc(c.real)+"</p></div>"+(c.dn.length?"<h3>Also keep in mind</h3>"+li(c.dn):"")+linkBlock("Sources",c.dsrc||[])+'<p class="note">Every career has downsides. Knowing them early helps you choose with open eyes, not to scare you off.</p>';
+ return "<h3>Try it this week</h3><p>"+esc(c.tr)+"</p>"+linkBlock("Free tools to try",linksFor(c,"try"))+"<h3>Interview</h3><p>"+(c.iv==="next"?"Our first video interview is with a UX designer. Follow on Instagram to watch it when it comes out.":"Coming soon. Want this one next? Tell us on Instagram.")+' <a href="https://www.instagram.com/sharmaji_ka_career/" target="_blank" rel="noopener">@sharmaji_ka_career</a></p>';
+}
+function showTab(k,focus){
+ curTab=k;
+ [].forEach.call($("tabs").children,function(b){var on=b.dataset.k===k;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
+ $("tp").innerHTML=tabHtml(curCard,k);$("tp").scrollTop=0;
+}
+$("tabs").innerHTML=TABS.map(function(t){return '<button type="button" role="tab" data-k="'+t[0]+'">'+t[1]+"</button>"}).join("");
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)showTab(b.dataset.k)});
+$("tabs").addEventListener("keydown",function(e){
+ var i=TABS.findIndex(function(t){return t[0]===curTab});
+ if(e.key==="ArrowRight")showTab(TABS[(i+1)%TABS.length][0],true);
+ else if(e.key==="ArrowLeft")showTab(TABS[(i+TABS.length-1)%TABS.length][0],true);
+ else return;e.preventDefault();
+});
+function setStar(){var on=!!favs[curCard.id];$("dstar").setAttribute("aria-pressed",on);$("dstar").setAttribute("aria-label",on?"Remove from saved":"Save this career")}
+function fill(c){
+ curCard=c;
+ $("dtag").className="tag "+(c.st==="any"?"any":"need");$("dtag").textContent=tagText(c);
+ $("dtrust").textContent=c.ck?"Entry rules checked in December 2026":"General guide. Not fully checked yet.";
+ $("dn").textContent=c.n;$("dl").textContent=c.line;setStar();
+ var pool=shown.length>1&&shown.indexOf(c)>-1?shown:CAREERS,nx=pool[(pool.indexOf(c)+1)%pool.length];
+ $("dnext").href="#"+nx.id;$("dnext").dataset.next=nx.id;$("dnext").textContent="Next: "+nx.n;
+ showTab("job");
+ document.title=c.n+" | Sharmaji Ka Career";
+}
+function openNow(c){fill(c);if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}}
+function show(c){
+ tok++;
+ var card=(!dlg.open&&!reduced&&fine&&innerWidth>=700&&document.startViewTransition)?document.querySelector('[data-card="'+c.id+'"]'):null;
+ if(card){var r=card.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)card=null}
+ if(card){
+  var sheet=dlg.querySelector(".sheet"),nm="c-"+c.id,root=document.documentElement,vt=null,no=function(){};
+  root.classList.add("opening");
+  try{vt=document.startViewTransition(function(){
+   if(location.hash.slice(1)!==c.id)return;
+   card.style.viewTransitionName="none";sheet.style.viewTransitionName=nm;
+   dlg.classList.add("novt");openNow(c);dlg.classList.add("in");
+  })}catch(e){vt=null}
+  if(vt){
+   var done=function(){sheet.style.viewTransitionName="";card.style.viewTransitionName=nm;dlg.classList.remove("novt");root.classList.remove("opening")};
+   vt.finished.then(done,done);if(vt.ready)vt.ready.catch(no);if(vt.updateCallbackDone)vt.updateCallbackDone.catch(no);
+   return;
+  }
+  root.classList.remove("opening");
+ }
+ openNow(c);
+ requestAnimationFrame(function(){dlg.classList.add("in")});
+}
+function hide(){
+ if(!dlg.open)return;
+ dlg.classList.remove("in");var t=++tok;
+ document.title="Sharmaji Ka Career: careers beyond doctor and engineer";
+ setTimeout(function(){if(t===tok&&dlg.open){dlg.close();if(st.fav)draw()}},reduced?0:200);
+}
+function cleanUrl(){return location.pathname+location.search}
+function route(){
+ var id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+ if(byId[id]){if(curCard!==byId[id]||!dlg.open||!dlg.classList.contains("in"))show(byId[id])}
+ else hide();
+}
+var closing=false,pending=null;
+function go(id){
+ if(!byId[id])return;
+ if(closing){pending=id;return}
+ if(dlg.open&&dlg.classList.contains("in"))history.replaceState({skc:1},"","#"+id);
+ else history.pushState({skc:1},"","#"+id);
+ route();
+}
+function settle(){closing=false;route();if(pending){var p=pending;pending=null;go(p)}}
 function closeCard(){
- const ov=$("ov");ov.classList.remove("open");
- const done=()=>{ov.hidden=true};
- if(matchMedia("(prefers-reduced-motion:reduce)").matches)done();else setTimeout(done,280);
- if(location.hash&&location.hash!=="#careers")history.replaceState(null,"",location.pathname+location.search);
- if(last)last.focus();
+ if(closing){pending=null;return}
+ if(history.state&&history.state.skc){closing=true;hide();history.back();setTimeout(function(){if(closing)settle()},700)}
+ else{history.replaceState(null,"",cleanUrl());hide()}
 }
-function route(){const h=location.hash.slice(1);if(careers.some(c=>c.id===h))openCard(h);else if(!$("ov").hidden)closeCard()}
-
-$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;pick=b.dataset.s;try{localStorage.setItem("skc-stream",pick)}catch(err){}renderChips();renderGrid()});
-$("q").addEventListener("input",e=>{query=e.target.value;renderGrid()});
-$("grid").addEventListener("click",e=>{const b=e.target.closest(".card");if(b)location.hash=b.dataset.id});
-$("ov").addEventListener("click",e=>{if(e.target.id==="ov"||e.target.id==="x"){closeCard();return}const t=e.target.closest(".tab");if(t)showTab(t.id.slice(2))});
-$("ov").addEventListener("keydown",e=>{const t=e.target.closest(".tab");if(!t||!["ArrowRight","ArrowLeft"].includes(e.key))return;const i=TABS.findIndex(([k])=>"t-"+k===t.id);showTab(TABS[(i+(e.key==="ArrowRight"?1:3))%4][0])});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ov").hidden)closeCard()});
+window.addEventListener("popstate",settle);
 window.addEventListener("hashchange",route);
-renderChips();renderGrid();route();
+var suppress=false;
+document.addEventListener("click",function(e){
+ var a=e.target.closest("a[data-id],a[data-next]");
+ if(!a)return;
+ e.preventDefault();
+ if(suppress)return;
+ go(a.dataset.id||a.dataset.next);
+});
+$("dclose").addEventListener("click",closeCard);
+$("dback").addEventListener("click",closeCard);
+dlg.addEventListener("cancel",function(e){e.preventDefault();closeCard()});
+dlg.addEventListener("click",function(e){if(e.target===dlg)closeCard()});
+$("dstar").addEventListener("click",function(){toggleFav(curCard.id);setStar();var b=document.querySelector('[data-star="'+curCard.id+'"]');if(b)b.setAttribute("aria-pressed",!!favs[curCard.id]);$("favn").textContent="Saved ("+Object.keys(favs).length+")"});
+function say(t){$("said").textContent=t;setTimeout(function(){$("said").textContent=""},2500)}
+$("dshare").addEventListener("click",function(){
+ var url=location.href,title=curCard.n+" | Sharmaji Ka Career";
+ if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return}
+ var done=function(){say("Link copied");$("dshare").setAttribute("aria-label","Link copied");setTimeout(function(){$("dshare").setAttribute("aria-label","Share this career")},2000)};
+ var fallback=function(){var i=document.createElement("input");i.value=url;dlg.appendChild(i);i.select();try{document.execCommand("copy");done()}catch(e){}i.remove()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,fallback);else fallback();
+});
+
+/* matching quiz: runs on the device, nothing typed is saved or sent */
+var TR={
+"ux-designer":["dch","PD","C","app apps website design figma phone screen user art drawing creative"],
+"product-designer":["dc","H","C","product object furniture gadget make build sketch model craft creative invent"],
+"animator":["dc","D","C","animation cartoon anime vfx movie film draw drawing blender art"],
+"fashion-designer":["db","H","C","fashion clothes style dress fabric sewing outfit shopping"],
+"game-designer":["dcm","D","C","game games gaming video play minecraft coding esports"],
+"filmmaker":["dw","PH","CA","film movie camera video youtube direct editing story cinema photography acting"],
+"journalist":["wh","P","A","news write writing report reporter story politics debate speaking reading current"],
+"architect":["dm","DH","C","building buildings house draw design construction interior lego"],
+"urban-planner":["mh","D","S","city cities map maps transport traffic metro geography planning"],
+"pilot":["o","M","A","fly flying plane planes aircraft aviation travel airport sky"],
+"air-traffic-controller":["m","D","S","airport aircraft radar aviation plane planes focus"],
+"merchant-navy-officer":["o","MH","A","ship ships sea ocean sail sailing navy travel marine"],
+"astrophysicist":["smc","D","","space stars planets astronomy physics universe telescope nasa isro rockets"],
+"data-scientist":["mc","D","","data coding python statistics computer machine learning numbers programming"],
+"cybersecurity-analyst":["c","D","","hacking hacker security computer coding network cyber programming"],
+"forensic-scientist":["s","DH","S","crime detective investigation evidence chemistry police mystery"],
+"wildlife-biologist":["aos","M","A","animals wildlife forest nature tiger birds conservation jungle environment trekking"],
+"genetic-counsellor":["sh","P","","genetics biology hospital counselling health medical"],
+"physiotherapist":["hs","PH","","sports fitness injury body exercise health cricket football athlete medical"],
+"veterinarian":["ash","H","S","animals pets dogs cats horses farm medical"],
+"audiologist":["hs","P","","hearing speech children therapy music sound health medical"],
+"research-scientist":["sm","D","","research experiment experiments science biology chemistry physics discover"],
+"clinical-psychologist":["h","P","","psychology mind mental health therapy people listening behaviour emotions"],
+"actuary":["mb","D","S","maths statistics insurance risk probability finance numbers"],
+"economist":["mbw","D","S","economics economy money policy finance markets inflation"],
+"investment-banker":["bm","PD","","finance money stock stocks market investing business banking shares trading"],
+"product-manager":["bch","P","","startup startups tech business product leadership manage entrepreneur"],
+"sports-manager":["bh","P","A","sports cricket football ipl team events manage kabaddi badminton"],
+"chef":["d","H","C","cook cooking food baking restaurant kitchen bake"],
+"corporate-lawyer":["wb","PD","","law legal argue debate court contracts justice"],
+"patent-attorney":["sw","D","","invention inventions patent law science writing ideas"],
+"policy-analyst":["wh","D","","politics government policy society research debate social change"],
+"diplomat":["wh","P","SA","travel countries languages politics international upsc government foreign"],
+"archaeologist":["o","MH","A","history ancient excavation museum heritage monuments past"],
+"translator":["w","D","","languages language japanese french german korean spanish anime subtitles books reading"],
+"sign-language-interpreter":["hw","P","","sign deaf helping accessibility communication language"],
+"armed-forces-officer":["oh","PM","SA","army navy airforce defence fitness discipline country ncc leadership soldier"],
+"chartered-accountant":["mb","D","S","accounts accounting accountancy tax audit finance money commerce numbers"],
+"company-secretary":["bw","D","S","company law business compliance corporate commerce legal rules"],
+"civil-servant":["hw","PM","S","upsc ias ips government country public service administration politics police"],
+"social-worker":["h","PM","","helping people community ngo children society volunteer social poverty"]
+};
+var QL=[["d","Drawing, design, making things"],["m","Maths and number puzzles"],["s","Science and experiments"],["h","Helping or teaching people"],["w","Writing, speaking, languages"],["c","Computers, coding, gadgets"],["o","Outdoors, travel, adventure"],["b","Business, money, running things"],["a","Animals and nature"]];
+var QS=[["P","With people most of the day"],["D","With ideas, data or a screen"],["H","With my hands and tools"],["M","Out and about, not at a desk"]];
+var QV=[["pay","Good pay early"],["cheap","Low cost to qualify"],["short","Fewer years of study"],["S","A stable job"],["C","Creative freedom"],["A","Adventure"]];
+var WHY={d:"making things",m:"maths",s:"science",h:"helping people",w:"words",c:"computers",o:"the outdoors",b:"business",a:"animals",P:"working with people",D:"ideas and data",H:"hands-on work",M:"not a desk job",pay:"good early pay",cheap:"low cost",short:"short study",S:"a stable job",C:"creative freedom",A:"adventure"};
+var STOP="the and but with like love want good really very that this have also into about from them they what when would some more much career careers job jobs work become being doing things stuff not for are was you your can will its".split(" ");
+var qz=$("qz"),qa,qi=0,qtok=0,qres=null;
+function qreset(){qres=null;qa={stream:st.stream==="All"?"":st.stream,maths:"",likes:[],style:"",vals:[],text:""};qi=0}
+function qsteps(){var a=["stream"];if(qa.stream&&qa.stream!=="All"&&qa.stream!=="PCM")a.push("maths");return a.concat(["likes","style","vals","text"])}
+function opts(list,sel){return '<div class="opts">'+list.map(function(o){var on=Array.isArray(sel)?sel.indexOf(o[0])>-1:sel===o[0];return '<button type="button" data-o="'+o[0]+'" aria-pressed="'+on+'">'+esc(o[1])+"</button>"}).join("")+"</div>"}
+function qdraw(){
+ if(qres){
+  var top=byId[qres[0].id],rest=qres.slice(1);
+  $("qstep").textContent="Your result";$("qh").textContent="Your road points here";$("qp").textContent="This career fits your answers best.";
+  $("qb").innerHTML='<div class="res"><div class="plank">'+esc(top.n)+'</div><div class="stamp">Top match</div><p class="why">'+esc(qres[0].why)+"</p></div>"+(rest.length?'<div class="also"><h3>Also worth a look</h3><ul class="pl">'+rest.map(function(m){return "<li>"+esc(byId[m.id].n)+"</li>"}).join("")+"</ul></div>":"")+'<p class="note">A quiz cannot choose your career. Use these as ideas, then read each one properly. For real people talking about their jobs, follow <a href="https://www.instagram.com/sharmaji_ka_career/" target="_blank" rel="noopener">@sharmaji_ka_career</a>.</p>';
+  $("qb").dataset.k="res";$("qb").scrollTop=0;$("qback").style.visibility="visible";$("qback").textContent="Change my answers";$("qnext").textContent="See all my matches";
+  return;
+ }
+ $("qback").textContent="Back";
+ var steps=qsteps();if(qi>=steps.length)qi=steps.length-1;var k=steps[qi],h,p,b;
+ if(k==="stream"){h="Which stream are you in?";p="Or the one you plan to take. Tap one.";b=opts([["PCM","PCM"],["PCB","PCB"],["Commerce","Commerce"],["Arts","Arts"],["All","I have not chosen yet"]],qa.stream)}
+ else if(k==="maths"){h="Do you have Maths in Class 12?";p="Some careers need Maths even if you are not in PCM.";b=opts([["y","Yes"],["n","No"],["u","Not sure yet"]],qa.maths)}
+ else if(k==="likes"){h="What do you enjoy?";p="Tap up to three.";b=opts(QL,qa.likes)}
+ else if(k==="style"){h="How would you like to spend a work day?";p="Tap one.";b=opts(QS,qa.style)}
+ else if(k==="vals"){h="What matters most to you?";p="Tap up to two.";b=opts(QV,qa.vals)}
+ else{h="Anything else? Say it in your own words.";p="You can skip this. Write a hobby, a subject, or something you are good at.";b='<label class="vh" for="qt">Your own words</label><textarea id="qt" maxlength="200" placeholder="Example: I love cricket and I am good at maths">'+esc(qa.text)+'</textarea><p class="note">This stays on your phone. We do not save it or send it anywhere. The site only looks for words it knows, like "cricket" or "maths".</p>'}
+ $("qstep").textContent="Question "+(qi+1)+" of "+steps.length;$("qh").textContent=h;$("qp").textContent=p;$("qb").innerHTML=b;$("qb").dataset.k=k;$("qb").scrollTop=0;
+ $("qback").style.visibility=qi?"visible":"hidden";$("qnext").textContent=qi===steps.length-1?"Show my matches":"Next";
 }
+$("qb").addEventListener("click",function(e){
+ var b=e.target.closest("[data-o]");if(!b)return;var k=$("qb").dataset.k,v=b.dataset.o;
+ if(k==="likes"||k==="vals"){var a=qa[k],i=a.indexOf(v),max=k==="likes"?3:2;if(i>-1)a.splice(i,1);else{if(a.length>=max)a.shift();a.push(v)}}
+ else qa[k]=qa[k]===v?"":v;
+ [].forEach.call($("qb").querySelectorAll("[data-o]"),function(x){var on=Array.isArray(qa[k])?qa[k].indexOf(x.dataset.o)>-1:qa[k]===x.dataset.o;x.setAttribute("aria-pressed",on)});
+});
+$("qb").addEventListener("input",function(e){if(e.target.id==="qt")qa.text=e.target.value.slice(0,200)});
+function qmatch(){
+ var s=qa.stream||"All",words=[],seen={};
+ qa.text.toLowerCase().replace(/[^a-z\s]/g," ").split(/\s+/).forEach(function(w){if(w.length>=3&&STOP.indexOf(w)<0&&!seen[w]){seen[w]=1;words.push(w)}});
+ var res=[];
+ CAREERS.forEach(function(c){
+  if(!isOpen(c,s))return;if(qa.maths==="n"&&c.m)return;
+  var t=TR[c.id]||["","","",""],sc=0,why=[];
+  qa.likes.forEach(function(l){if(t[0].indexOf(l)>-1){sc+=3;why.push(WHY[l])}});
+  if(qa.style&&t[1].indexOf(qa.style)>-1){sc+=2;why.push(WHY[qa.style])}
+  qa.vals.forEach(function(v){var ok=v==="pay"?c.pb>=3:v==="cheap"?c.cb===1:v==="short"?c.yrs<=3:t[2].indexOf(v)>-1;if(ok){sc+=2;why.push(WHY[v])}});
+  var kws=(t[3]+" "+c.n.toLowerCase().replace(/[^a-z\s]/g," ")).split(/\s+/),hit=[];
+  words.forEach(function(w){if(hit.length<3&&kws.some(function(k){return k===w||(k.length>=4&&w.length>=4&&(k.indexOf(w)===0||w.indexOf(k)===0))})){hit.push(w)}});
+  sc+=hit.length*3;hit.forEach(function(w){why.push('"'+w+'"')});
+  res.push({id:c.id,sc:sc,why:why.length?"Why: "+why.join(", "):"Open to your stream"});
+ });
+ res.sort(function(a,b){return b.sc-a.sc||byId[a.id].n.localeCompare(byId[b.id].n)});
+ var top=res.filter(function(r){return r.sc>0}).slice(0,6);
+ if(!top.length){res.sort(function(){return Math.random()-.5});top=res.slice(0,6)}
+ return top;
+}
+function qopen(){qreset();qtok++;qdraw();if(!qz.open){try{qz.showModal()}catch(e){qz.setAttribute("open","")}}requestAnimationFrame(function(){qz.classList.add("in")})}
+function qhide(){if(!qz.open)return;qz.classList.remove("in");var t=++qtok;setTimeout(function(){if(t===qtok&&qz.open)qz.close()},reduced?0:200)}
+function qresult(){qres=qmatch();qdraw();try{if(navigator.vibrate&&!reduced)navigator.vibrate(15)}catch(e){}}
+function qfinish(){
+ st.match=qres||qmatch();st.care=/suicid|kill myself|self.?harm|want to die|end my life|hurt myself|no reason to live/i.test(qa.text);
+ if(qa.stream){st.stream=qa.stream;store.set("skc-stream",st.stream)}
+ st.q="";st.cat="all";st.fav=false;$("q").value="";qa.text="";
+ qhide();draw();
+ var m=document.querySelector(".match")||$("careers");
+ setTimeout(function(){m.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})},reduced?0:220);
+}
+$("qnext").addEventListener("click",function(){if(qres)qfinish();else if(qi>=qsteps().length-1)qresult();else{qi++;qdraw()}});
+$("qback").addEventListener("click",function(){if(qres){qres=null;qdraw()}else if(qi){qi--;qdraw()}});
+$("qclose").addEventListener("click",qhide);
+qz.addEventListener("cancel",function(e){e.preventDefault();qhide()});
+qz.addEventListener("click",function(e){if(e.target===qz)qhide()});
+document.addEventListener("click",function(e){if(e.target.closest("[data-quiz]"))qopen()});
+
+/* 3D signpost */
+var stage=$("stage"),signsEl=$("signs");
+var SHORT={"ux-designer":"UX design","product-designer":"Product design","animator":"Animation","fashion-designer":"Fashion","game-designer":"Game design","filmmaker":"Filmmaking","journalist":"Journalism","architect":"Architecture","urban-planner":"City planning","pilot":"Pilot","air-traffic-controller":"Air traffic","merchant-navy-officer":"Merchant navy","astrophysicist":"Astrophysics","data-scientist":"Data science","cybersecurity-analyst":"Cybersecurity","forensic-scientist":"Forensics","wildlife-biologist":"Wildlife","genetic-counsellor":"Genetics","physiotherapist":"Physiotherapy","veterinarian":"Vet","audiologist":"Audiology","research-scientist":"Research","clinical-psychologist":"Psychology","actuary":"Actuary","economist":"Economics","investment-banker":"Banking","product-manager":"Product manager","sports-manager":"Sports manager","chef":"Chef","corporate-lawyer":"Law","patent-attorney":"Patent law","policy-analyst":"Policy","diplomat":"Diplomat","archaeologist":"Archaeology","translator":"Translation","sign-language-interpreter":"Sign language","armed-forces-officer":"Armed forces","chartered-accountant":"Accountancy","company-secretary":"Company secretary","civil-servant":"Civil services","social-worker":"Social work"};
+var SIGNS=[["Doctor",null],["Engineer",null],["Pilot","pilot"],["Forensics","forensic-scientist"],["UX design","ux-designer"],["Chef","chef"],["Diplomat","diplomat"]];
+var COL=[["#ffd60a","#24150a","#b39500"],["#d6246e","#fff","#8e1247"],["#fff4ea","#24150a","#c9ae97"],["#24150a","#fff4ea","#000"],["#fff","#24150a","#b8a493"]];
+var ANG=[];
+function signInner(label){var sm=label.length>11?" sm":"";return '<span class="face'+sm+'">'+esc(label)+'</span><span class="face bk'+sm+'" aria-hidden="true">'+esc(label)+"</span>"}
+signsEl.innerHTML=SIGNS.map(function(s,i){
+ var old=!s[1],col=old?["#e9b98f","#7a4a22","#a9764c"]:COL[(i-2)%COL.length],a=(old?[205,25][i]:(i*103+70)%360);ANG.push(a);
+ var style='style="--i:'+i+";--t:"+a+"deg;--b:"+col[0]+";--f:"+col[1]+";--e:"+col[2]+'"';
+ return old?'<span class="sign old" '+style+' role="img" aria-label="'+s[0]+', the usual answer">'+signInner(s[0])+"</span>":'<a class="sign" '+style+' href="#'+s[1]+'" data-id="'+s[1]+'" aria-label="'+esc(byId[s[1]].n)+'" draggable="false">'+signInner(s[0])+"</a>";
+}).join("");
+var signEls=[].slice.call(signsEl.children),seenIds={},deck=[],deckFor="";
+signEls.forEach(function(el){if(el.dataset.id)seenIds[el.dataset.id]=1});
+function showSeen(){var n=Object.keys(seenIds).length;$("seen").textContent=n>5?"You have found "+n+" of "+CAREERS.length+" careers":""}
+function nextIds(k){
+ if(deckFor!==st.stream||deck.length<k){
+  var onSign={};signEls.forEach(function(el){if(el.dataset.id)onSign[el.dataset.id]=1});
+  var pool=CAREERS.filter(function(c){return isOpen(c,st.stream)&&!onSign[c.id]}).map(function(c){return c.id});
+  var fresh=pool.filter(function(id){return !seenIds[id]}),old=pool.filter(function(id){return seenIds[id]});
+  var sh=function(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a};
+  deck=sh(fresh).concat(sh(old));deckFor=st.stream;
+ }
+ return deck.splice(0,k);
+}
+function swapSigns(){
+ var els=signEls.filter(function(el){return el.dataset.id}),ids=nextIds(els.length);
+ els.forEach(function(el,k){
+  var id=ids[k];if(!id)return;
+  el.dataset.id=id;el.href="#"+id;el.setAttribute("aria-label",byId[id].n);el.innerHTML=signInner(SHORT[id]||byId[id].n);
+  el.style.setProperty("--k",k);el.classList.remove("pop");void el.offsetWidth;if(!reduced)el.classList.add("pop");
+  seenIds[id]=1;
+ });
+ showSeen();
+}
+var turned=0;
+var ang=-18,vel=0,base=reduced?0:.1,dragging=false,lastX=0,moved=0,visible=true,raf=0,spinning=false,spinPick=null;
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+var look=false,gyro=false,tx=0,ty=0,cx=0,cy=0,tiltEl=stage.querySelector(".tilt"),glow=$("glow"),heroEl=document.querySelector(".hero"),gx=0,gy=0,gdirty=false,px=0,py=0,pdirty=false;
+var LIGHT=-35,prevA=null;
+function paint(){
+ if(pdirty){pdirty=false;var hr=heroEl.getBoundingClientRect(),sr=stage.getBoundingClientRect();gx=px-hr.left;gy=py-hr.top;gdirty=true;tx=clamp((px-(sr.left+sr.width/2))/innerWidth,-.5,.5);ty=clamp((py-(sr.top+sr.height/2))/innerHeight,-.5,.5)}
+ var A=ang+cx*56;signsEl.style.setProperty("--a",A.toFixed(2));tiltEl.style.setProperty("--rx",(-cy*14).toFixed(2));
+ if(prevA!==null){turned+=Math.abs(A-prevA);if(turned>=330){turned=0;swapSigns()}}prevA=A;
+ if(stage.classList.contains("ready"))for(var i=0;i<signEls.length;i++){var w=(A+ANG[i]-LIGHT)*Math.PI/180;signEls[i].style.setProperty("--sh",((1-Math.cos(w))*.16).toFixed(3))}
+ if(gdirty){gdirty=false;glow.style.setProperty("--hx",gx.toFixed(0)+"px");glow.style.setProperty("--hy",gy.toFixed(0)+"px")}
+}
+var last=0,spinT0=0,spinFrom=0,spinBy=0;
+function endSpin(){if(!spinning)return;spinning=false;ang=spinFrom+spinBy;var p=spinPick;spinPick=null;if(p)go(p)}
+function tick(now){
+ raf=0;
+ var dt=last?Math.min(50,now-last)/16.67:1;last=now;
+ if(spinning){var u=Math.min(1,(now-spinT0)/1400);ang=spinFrom+spinBy*(1-Math.pow(1-u,3));if(u>=1)endSpin()}
+ else if(!dragging){ang+=(vel+(look?0:base))*dt;vel*=Math.pow(.94,dt);if(Math.abs(vel)<.02)vel=0}
+ paint();
+ var k=1-Math.pow(.88,dt);cx+=(tx-cx)*k;cy+=(ty-cy)*k;
+ var settling=Math.abs(tx-cx)+Math.abs(ty-cy)>.002;
+ if(visible&&!document.hidden&&((base&&!look)||vel||dragging||spinning||settling||pdirty||gdirty))raf=requestAnimationFrame(tick);else last=0;
+}
+function wake(){if(!raf)raf=requestAnimationFrame(tick)}
+stage.addEventListener("pointerdown",function(e){if(e.button)return;dragging=true;lastX=e.clientX;moved=0;vel=0;stage.classList.add("drag");wake()});
+window.addEventListener("pointermove",function(e){if(!dragging)return;var dx=e.clientX-lastX;lastX=e.clientX;moved+=Math.abs(dx);if(!spinning){ang+=dx*.5;vel=dx*.5}});
+function endDrag(){if(!dragging)return;dragging=false;stage.classList.remove("drag");if(moved>8){suppress=true;setTimeout(function(){suppress=false},60)}if(reduced)vel=0;wake()}
+window.addEventListener("pointerup",endDrag);window.addEventListener("pointercancel",endDrag);
+stage.addEventListener("dragstart",function(e){e.preventDefault()});
+if("IntersectionObserver" in window)new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible)wake()}).observe(stage);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)wake()});
+$("spin").addEventListener("click",function(){
+ var pool=shown.length?shown:CAREERS,pick=pool[Math.floor(Math.random()*pool.length)].id;
+ if(reduced||!visible){swapSigns();go(pick);return}
+ if(spinning)return;
+ spinning=true;spinPick=pick;spinT0=performance.now();spinFrom=ang;spinBy=720+Math.random()*200;vel=0;wake();setTimeout(endSpin,1800);
+});
+function placeGlow(){var hr=heroEl.getBoundingClientRect(),sr=stage.getBoundingClientRect();gx=sr.left-hr.left+sr.width/2;gy=sr.top-hr.top+sr.height/2-10;gdirty=true;paint()}
+if(fine&&!reduced){
+ heroEl.addEventListener("pointermove",function(e){if(e.pointerType==="touch"||gyro)return;px=e.clientX;py=e.clientY;pdirty=true;look=true;wake()});
+ heroEl.addEventListener("pointerleave",function(){if(gyro)return;look=false;tx=ty=0;placeGlow();wake()});
+}else if(!reduced){
+ heroEl.addEventListener("pointerdown",function(e){var hr=heroEl.getBoundingClientRect();gx=e.clientX-hr.left;gy=e.clientY-hr.top;gdirty=true;glow.classList.remove("tap");void glow.offsetWidth;glow.classList.add("tap");wake()});
+}
+window.addEventListener("resize",placeGlow);
+var tb=$("tiltb");
+function onTilt(e){if(!gyro)return;tx=clamp((e.gamma||0)/45,-.6,.6);ty=clamp(((e.beta==null?45:e.beta)-45)/60,-.5,.5);wake()}
+if(!fine&&!reduced&&"DeviceOrientationEvent" in window){
+ tb.hidden=false;
+ tb.addEventListener("click",function(){
+  if(gyro){gyro=false;look=false;tx=ty=0;window.removeEventListener("deviceorientation",onTilt);tb.textContent="Tilt your phone to turn it";tb.setAttribute("aria-pressed","false");wake();return}
+  var D=window.DeviceOrientationEvent,start=function(){gyro=true;look=true;window.addEventListener("deviceorientation",onTilt);tb.textContent="Stop tilt control";tb.setAttribute("aria-pressed","true")};
+  if(typeof D.requestPermission==="function"){D.requestPermission().then(function(s){if(s==="granted")start();else tb.textContent="Tilt was not allowed"},function(){tb.textContent="Tilt is not available here"})}else start();
+ });
+}
+if(!reduced){
+ var h1=heroEl.querySelector("h1"),txt=h1.textContent,n=0;
+ h1.setAttribute("aria-label",txt);
+ h1.innerHTML=txt.split(" ").map(function(w){return '<span class="w" aria-hidden="true">'+w.split("").map(function(ch){return '<span class="l" style="--i:'+(n++)+'">'+esc(ch)+"</span>"}).join("")+"</span>"}).join(" ");
+}
+placeGlow();showSeen();
+requestAnimationFrame(function(){requestAnimationFrame(function(){stage.classList.add("ready");wake()})});
+/* phone mockup tilts toward the mouse */
+var ph=$("phone");
+if(fine&&!reduced){
+ var ep=$("episode"),pr=0;
+ ep.addEventListener("pointermove",function(e){var x=e.clientX,y=e.clientY;if(pr)return;pr=requestAnimationFrame(function(){pr=0;var r=ph.getBoundingClientRect();ph.style.setProperty("--py",clamp((x-(r.left+r.width/2))/r.width*22,-24,24).toFixed(1));ph.style.setProperty("--px",clamp(-(y-(r.top+r.height/2))/r.height*16,-14,14).toFixed(1))})});
+ ep.addEventListener("pointerleave",function(){ph.style.setProperty("--py",0);ph.style.setProperty("--px",0)});
+}
+
+draw();
+if(location.hash.length>1)route();
+})();
 </script>
 </body>
+</html>
