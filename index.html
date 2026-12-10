@@ -243,6 +243,17 @@ html.opening::view-transition-group(*){animation-duration:.32s;animation-timing-
 .tl ul{margin:0;padding-left:20px}
 .tl a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
 ol.stp{margin:6px 0 0;padding-left:22px}ol.stp li{margin:5px 0}
+.fb{background:var(--sun);color:#24150a}
+.fb-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.fb h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.fb p{max-width:56ch}
+.fb ul{margin:8px 0 0;padding-left:22px}
+.fb-btns{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.fb .btn{background:#24150a;border-color:#24150a;color:#fff}
+.fb .btn[hidden]{display:none}
+.fb a:focus-visible{outline-color:#24150a}
+.fb-note{font-size:14px}
+@media(max-width:800px){.fb-in{grid-template-columns:1fr}.fb-btns{align-items:stretch}}
 /* lower sections */
 .how{background:var(--sf)}
 .how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
@@ -275,9 +286,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <div class="hero-grid">
    <div class="txt">
     <h1>Sharmaji's kid became a doctor. You have other options.</h1>
-    <p class="lede"><span id="n1">37</span> careers most students never hear about: which stream you need, how to get in, what it costs, and how to try it this week.</p>
+    <p class="lede"><span id="n1">41</span> careers most students never hear about: which stream you need, how to get in, what it costs, and how to try it this week.</p>
     <div class="btns">
-     <a class="btn" href="#careers"><span>See all <span id="n3">37</span> careers</span></a>
+     <a class="btn" href="#careers"><span>See all <span id="n3">41</span> careers</span></a>
      <button class="btn ghost" type="button" data-quiz>Help me choose</button>
      <button class="btn ghost" id="spin" type="button">Random career</button>
     </div>
@@ -362,9 +373,28 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   </div>
  </div>
 </section>
+
+<section class="band fb" id="feedback">
+ <div class="wrap fb-in">
+  <div>
+   <h2>Tell us what to fix</h2>
+   <p>This site is new and made by one student, so your feedback decides what changes next. Send us a message with:</p>
+   <ul>
+    <li>one thing that helped you,</li>
+    <li>one thing that confused you,</li>
+    <li>one career you want added.</li>
+   </ul>
+  </div>
+  <div class="fb-btns">
+   <a class="btn" id="fbform" href="#" target="_blank" rel="noopener" hidden>Fill the 1-minute feedback form</a>
+   <a class="btn" href="https://ig.me/m/sharmaji_ka_career" target="_blank" rel="noopener">Message us on Instagram</a>
+   <p class="fb-note">Please do not send your phone number or address.</p>
+  </div>
+ </div>
+</section>
 </main>
 
-<footer><div class="wrap">Made by a Class 11 student in India. Not professional career counselling. <a href="https://www.instagram.com/sharmaji_ka_career/" target="_blank" rel="noopener">@sharmaji_ka_career</a></div></footer>
+<footer><div class="wrap">Made by a Class 11 student in India. Not professional career counselling. <a href="#feedback">Send feedback</a> &nbsp; <a href="https://www.instagram.com/sharmaji_ka_career/" target="_blank" rel="noopener">@sharmaji_ka_career</a></div></footer>
 
 <dialog id="dlg" aria-labelledby="dn">
  <div class="sheet">
@@ -1536,9 +1566,13 @@ if(fine&&!reduced){
  ep.addEventListener("pointerleave",function(){ph.style.setProperty("--py",0);ph.style.setProperty("--px",0)});
 }
 
+/* FEEDBACK FORM: paste a Google Form link between the quotes to show the form button */
+var FEEDBACK_FORM="";
+if(/^https:\/\/(docs\.google\.com\/forms|forms\.gle)\//.test(FEEDBACK_FORM)){var ff=$("fbform");ff.href=FEEDBACK_FORM;ff.hidden=false}
 draw();
 if(location.hash.length>1)route();
 })();
 </script>
+<script data-goatcounter="https://sharmajikacareer.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
